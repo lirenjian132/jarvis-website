@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Starlight 主题色覆盖 */
+:root {
+  --sl-color-accent-low:    #1e1b4b;
+  --sl-color-accent:        var(--brand-500);
+  --sl-color-accent-high:   var(--brand-300);
+  --sl-color-white:         #ffffff;
+  --sl-color-gray-1:        #f0f0f5;
+  --sl-color-gray-2:        #c5c5d0;
+  --sl-color-gray-3:        #8888a0;
+  --sl-color-gray-4:        #55556a;
+  --sl-color-gray-5:        #2a2a3a;
+  --sl-color-gray-6:        #1a1a25;
+  --sl-color-black:         #0a0a0f;
+}
+
+/* 全局重置 */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--fg-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--brand-400);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--brand-300);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+  font-feature-settings: "calt" 1;
+}
+
+/* 通用容器 */
+.ctn {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 通用按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--rs);
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--brand-500);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-400);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--fg-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* 通用 section */
+section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brand-300);
+  margin-bottom: 16px;
+  padding: 4px 14px;
+  border: 1px solid var(--brand-bd);
+  border-radius: 20px;
+  background: var(--brand-bg);
+}
+
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #f0f0f5, #8888a0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-desc {
+  font-size: 17px;
+  color: var(--fg-secondary);
+  max-width: 600px;
+  margin-bottom: 48px;
+}
