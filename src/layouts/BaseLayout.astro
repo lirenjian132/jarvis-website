@@ -43,7 +43,7 @@ const {
     <meta name="twitter:image" content="/Jarvis/og-image.png" />
 
     <!-- 结构化数据 (JSON-LD) -->
-    <script type="application/ld+json" set:html={JSON.stringify({
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       name: 'Jarvis',
@@ -64,7 +64,6 @@ const {
         priceCurrency: 'USD',
       },
       license: 'https://opensource.org/licenses/MIT',
-      aggregateRating: undefined,
     })} />
   </head>
   <body>

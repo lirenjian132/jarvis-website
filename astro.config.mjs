@@ -32,7 +32,6 @@ export default defineConfig({
       expressiveCode: {
         defaultProps: {
           wrap: true,
-          showLineNumbers: false,
         },
       },
       customCss: ['./src/styles/global.css'],
