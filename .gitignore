@@ -26,3 +26,11 @@ pnpm-debug.log*
 
 # Claude session memory (not part of project)
 .remember/
+
+# Playwright snapshot artifacts
+.playwright-mcp/
+
+# Local screenshots from dev verification
+*.png
+!public/screenshots/*.png
+!public/og-image.png
