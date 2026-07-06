@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const colors = [
+  { name: 'Brand Primary', hex: '#6366f1', desc: '主色，CTA、链接、强调' },
+  { name: 'Brand Light',  hex: '#818cf8', desc: '主色高亮，hover 态' },
+  { name: 'Brand Soft',   hex: '#a5b4fc', desc: '辅助色，icon、标签' },
+  { name: 'Accent Green', hex: '#34d399', desc: '成功状态、正面反馈' },
+  { name: 'Accent Blue',  hex: '#60a5fa', desc: '信息提示、链接 hover' },
+  { name: 'Accent Orange',hex: '#fb923c', desc: '警告、提示信息' },
+  { name: 'BG Base',      hex: '#0a0a0f', desc: '页面背景' },
+  { name: 'BG Elev-1',    hex: '#12121a', desc: '卡片背景' },
+  { name: 'Text Primary', hex: '#f0f0f5', desc: '正文主色' },
+  { name: 'Text Muted',   hex: '#8888a0', desc: '辅助文字' },
+];
+
+const logos = [
+  { name: 'Logo (full color)', file: '/Jarvis/jarvis-logo.svg', desc: '紫渐变 + J 字，用于深色背景' },
+  { name: 'Logo (SVG)', file: '/Jarvis/jarvis-logo.svg', desc: '矢量格式，可任意缩放' },
+  { name: 'OG Image', file: '/Jarvis/og-image.png', desc: '社交分享卡片，1200×630' },
+  { name: 'Favicon', file: '/Jarvis/favicon.svg', desc: '浏览器标签图标' },
+];
+
+const wordings = [
+  { do: 'Jarvis', dont: 'JARVIS / jarvis.ai / Jarvis AI Assistant' },
+  { do: 'Jarvis AI', dont: 'JarvisAI（无空格）' },
+  { do: '本项目', dont: '"这个开源项目" / "它"' },
+];
+---
+
+<BaseLayout
+  title="Press Kit - Jarvis 品牌资源"
+  description="Jarvis 的官方 Logo、配色、字体指南。下载即用，遵循 MIT 协议。"
+>
+  <article class="article">
+    <div class="ctn">
+      <header>
+        <span class="section-label">Press Kit</span>
+        <h1>品牌资源</h1>
+        <p class="lead">下载 Logo、配色、字体，写文章、做演讲、分享项目时直接使用。所有资源遵循 <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT 协议</a>。</p>
+      </header>
+
+      <section>
+        <h2>📦 资源下载</h2>
+        <div class="logos">
+          {logos.map((l) => (
+            <a href={l.file} download class="logo-card">
+              <div class="logo-preview">
+                <img src={l.file} alt={l.name} />
+              </div>
+              <div class="logo-info">
+                <strong>{l.name}</strong>
+                <span>{l.desc}</span>
+              </div>
+              <span class="download-icon">↓</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>🎨 配色</h2>
+        <p class="hint">复制 hex 值即可使用。深色背景优先（与产品界面风格一致）。</p>
+        <div class="colors">
+          {colors.map((c) => (
+            <div class="color-card">
+              <div class="swatch" style={`background: ${c.hex};`}></div>
+              <div class="color-info">
+                <strong>{c.name}</strong>
+                <code>{c.hex}</code>
+                <span>{c.desc}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>✍️ 命名规范</h2>
+        <div class="naming">
+          <div class="naming-block">
+            <h3 class="ok">✓ 推荐</h3>
+            <ul>
+              {wordings.map((w) => (
+                <li><code class="ok-text">{w.do}</code></li>
+              ))}
+            </ul>
+          </div>
+          <div class="naming-block">
+            <h3 class="bad">✗ 避免</h3>
+            <ul>
+              {wordings.map((w) => (
+                <li><code class="bad-text">{w.dont}</code></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>🛡️ 使用许可</h2>
+        <ul class="license">
+          <li>✅ 个人 / 商业项目使用 Logo</li>
+          <li>✅ 修改、重新分发</li>
+          <li>✅ 用于文章、教程、视频</li>
+          <li>❌ 暗示 Jarvis 团队为你的项目背书</li>
+          <li>❌ 把 Logo 注册为商标</li>
+          <li>❌ 修改后用于营销 Jarvis 的替代品</li>
+        </ul>
+      </section>
+
+      <section class="contact">
+        <p>有特殊需求（如高分辨率 Logo、媒体合作）？在 <a href="https://github.com/skyfireitdiy/Jarvis/issues">GitHub 提 Issue</a> 联系我们。</p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    padding-top: 140px;
+    padding-bottom: 60px;
+  }
+  .article header { margin-bottom: 48px; }
+  .article h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    margin: 12px 0 16px;
+    background: linear-gradient(135deg, #f0f0f5, #8888a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lead { font-size: 18px; color: var(--fg-secondary); }
+
+  .article section {
+    padding: 32px 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .article section:first-of-type { border-top: none; }
+  .article h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .hint { color: var(--fg-muted); font-size: 14px; margin-bottom: 16px; }
+
+  /* Logos */
+  .logos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .logo-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+    transition: all 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .logo-card:hover {
+    border-color: var(--brand-500);
+    background: var(--bg-elev-2);
+    transform: translateY(-2px);
+  }
+  .logo-preview {
+    width: 64px;
+    height: 64px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-preview img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .logo-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .logo-info strong { color: var(--fg-primary); font-size: 15px; }
+  .logo-info span { color: var(--fg-muted); font-size: 13px; }
+  .download-icon {
+    color: var(--brand-300);
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  /* Colors */
+  .colors {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .color-card {
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--rs);
+    overflow: hidden;
+  }
+  .swatch {
+    height: 80px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .color-info {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .color-info strong { font-size: 12px; color: var(--fg-primary); }
+  .color-info code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--brand-300);
+  }
+  .color-info span { font-size: 11px; color: var(--fg-muted); }
+
+  /* Naming */
+  .naming {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .naming-block {
+    padding: 20px;
+    border-radius: var(--r);
+    border: 1px solid;
+  }
+  .naming-block:first-child {
+    background: rgba(52, 211, 153, 0.05);
+    border-color: rgba(52, 211, 153, 0.3);
+  }
+  .naming-block:last-child {
+    background: rgba(248, 113, 113, 0.05);
+    border-color: rgba(248, 113, 113, 0.3);
+  }
+  .naming-block h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .ok { color: var(--accent-green); }
+  .bad { color: var(--accent-red); }
+  .naming-block ul { list-style: none; }
+  .naming-block li { margin-bottom: 8px; }
+  .naming-block code {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    display: inline-block;
+  }
+  .ok-text {
+    background: rgba(52, 211, 153, 0.15);
+    color: var(--accent-green);
+  }
+  .bad-text {
+    background: rgba(248, 113, 113, 0.15);
+    color: var(--accent-red);
+    text-decoration: line-through;
+    text-decoration-color: rgba(248, 113, 113, 0.5);
+  }
+
+  /* License */
+  .license { list-style: none; }
+  .license li {
+    padding: 10px 16px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--rs);
+    margin-bottom: 8px;
+    color: var(--fg-secondary);
+    font-size: 14px;
+  }
+
+  @media (max-width: 700px) {
+    .logos, .naming { grid-template-columns: 1fr; }
+    .colors { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

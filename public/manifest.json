@@ -1,0 +1,24 @@
+{
+  "name": "Jarvis AI - 你的开发助手",
+  "short_name": "Jarvis",
+  "description": "本地运行、开箱即用、可深度定制的 AI 开发助手",
+  "start_url": "/Jarvis/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#6366f1",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/Jarvis/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/Jarvis/jarvis-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

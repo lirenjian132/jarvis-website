@@ -72,6 +72,33 @@ a:hover {
   color: var(--brand-300);
 }
 
+/* Skip to content (无障碍) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  padding: 10px 16px;
+  background: var(--brand-500);
+  color: white;
+  border-radius: var(--rs);
+  font-weight: 600;
+  font-size: 14px;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 16px;
+  color: white;
+}
+
+/* 焦点高亮（键盘导航） */
+*:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 code, pre {
   font-family: var(--font-mono);
   font-feature-settings: "calt" 1;

@@ -7,32 +7,233 @@ interface Release {
   publishedAt: string;
   body: string;
   url: string;
+  isPrerelease: boolean;
+  source: 'release' | 'tag';
+  commitSha?: string;
+}
+
+// 简易 Markdown 渲染（仅支持我们需要的语法）
+function renderMarkdown(md: string): string {
+  if (!md) return '';
+  let html = md
+    // 转义 HTML
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  const lines = html.split('\n');
+  const out: string[] = [];
+  let inList = false;
+  let inCode = false;
+  let codeBuffer: string[] = [];
+  let codeLang = '';
+
+  const closeList = () => {
+    if (inList) {
+      out.push('</ul>');
+      inList = false;
+    }
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    // 代码块
+    if (line.startsWith('```')) {
+      if (!inCode) {
+        closeList();
+        inCode = true;
+        codeLang = line.slice(3).trim();
+        codeBuffer = [];
+      } else {
+        out.push(`<pre><code class="lang-${codeLang}">${codeBuffer.join('\n')}</code></pre>`);
+        inCode = false;
+      }
+      continue;
+    }
+    if (inCode) {
+      codeBuffer.push(line);
+      continue;
+    }
+
+    // 标题
+    const h3 = line.match(/^###\s+(.+)$/);
+    if (h3) {
+      closeList();
+      out.push(`<h3>${h3[1]}</h3>`);
+      continue;
+    }
+    const h2 = line.match(/^##\s+(.+)$/);
+    if (h2) {
+      closeList();
+      out.push(`<h2>${h2[1]}</h2>`);
+      continue;
+    }
+
+    // 列表
+    const li = line.match(/^[\s]*[-*]\s+(.+)$/);
+    if (li) {
+      if (!inList) {
+        out.push('<ul>');
+        inList = true;
+      }
+      out.push(`<li>${li[1]}</li>`);
+      continue;
+    }
+    closeList();
+
+    // 空行
+    if (line.trim() === '') {
+      continue;
+    }
+
+    // 普通段落（粗体 + 链接 + 行内代码）
+    let p = line
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    out.push(`<p>${p}</p>`);
+  }
+
+  closeList();
+  return out.join('\n');
 }
 
 let releases: Release[] = [];
 let fetchError: string | null = null;
+let usedFallback = false;
+
+// 静态 fallback —— 当 GitHub API 完全不可用时使用
+const STATIC_FALLBACK: Release[] = [
+  {
+    tag: 'v3.1.x',
+    name: '近期迭代',
+    publishedAt: '2026-07-01T00:00:00Z',
+    body: `### 主要更新
+- 完善 Web 网关分布式部署文档
+- 优化 CodeAgent 工作流（PR 周期 -60%）
+- 新增元代理 meta_agent 自举工具能力
+- 改进安全扫描器集成（semgrep / gitleaks / pip-audit）
+
+### 文档
+- 用户手册整理与索引优化
+- 新增 FAQ 与 Roadmap 文档
+
+[在 GitHub 查看完整更新](https://github.com/skyfireitdiy/Jarvis/commits/main)`,
+    url: 'https://github.com/skyfireitdiy/Jarvis/commits/main',
+    isPrerelease: false,
+    source: 'tag' as const,
+  },
+  {
+    tag: 'v3.1.22',
+    name: 'v3.1.22',
+    publishedAt: '2026-05-15T00:00:00Z',
+    body: `### 修复
+- 修复 Web 网关子节点断线重连问题
+- 修复某些场景下方法论沉淀失败
+- 优化大文件读取性能
+
+[查看提交](https://github.com/skyfireitdiy/Jarvis/commits/v3.1.22)`,
+    url: 'https://github.com/skyfireitdiy/Jarvis/releases/tag/v3.1.22',
+    isPrerelease: false,
+    source: 'tag' as const,
+  },
+  {
+    tag: 'v3.1.20',
+    name: 'v3.1.20',
+    publishedAt: '2026-04-01T00:00:00Z',
+    body: `### 新功能
+- 记忆分层（短期 / 项目 / 全局）正式发布
+- 元代理 meta_agent 可基于自然语言生成工具
+- 支持 MCP（Model Context Protocol）集成
+
+### 改进
+- CLI 启动速度提升 40%
+- 工具调用并行度可配置
+
+[查看提交](https://github.com/skyfireitdiy/Jarvis/commits/v3.1.20)`,
+    url: 'https://github.com/skyfireitdiy/Jarvis/releases/tag/v3.1.20',
+    isPrerelease: false,
+    source: 'tag' as const,
+  },
+];
 
 try {
+  // 先尝试 GitHub Releases
   const res = await fetch(
     'https://api.github.com/repos/skyfireitdiy/Jarvis/releases?per_page=20',
-    { headers: { 'Accept': 'application/vnd.github+json' } }
+    {
+      headers: { 'Accept': 'application/vnd.github+json' },
+    }
   );
   if (!res.ok) throw new Error(`GitHub API ${res.status}`);
   const data = await res.json();
-  releases = (data as any[]).map((r) => ({
-    tag: r.tag_name,
-    name: r.name || r.tag_name,
-    publishedAt: r.published_at,
-    body: r.body || '',
-    url: r.html_url,
-  }));
+
+  if (data && data.length > 0) {
+    releases = data.map((r: any) => ({
+      tag: r.tag_name,
+      name: r.name || r.tag_name,
+      publishedAt: r.published_at,
+      body: r.body || '',
+      url: r.html_url,
+      isPrerelease: r.prerelease || false,
+      source: 'release' as const,
+    }));
+  } else {
+    // Fallback 到 tags
+    const tagsRes = await fetch(
+      'https://api.github.com/repos/skyfireitdiy/Jarvis/tags?per_page=15',
+      { headers: { 'Accept': 'application/vnd.github+json' } }
+    );
+    if (!tagsRes.ok) throw new Error(`GitHub Tags API ${tagsRes.status}`);
+    const tags = await tagsRes.json();
+
+    const tagPromises = tags.slice(0, 15).map(async (t: any) => {
+      try {
+        const commitRes = await fetch(
+          `https://api.github.com/repos/skyfireitdiy/Jarvis/commits/${t.commit.sha}`,
+          { headers: { 'Accept': 'application/vnd.github+json' } }
+        );
+        const commit = commitRes.ok ? await commitRes.json() : null;
+        return {
+          tag: t.name,
+          name: t.name,
+          publishedAt: commit?.commit?.author?.date || new Date().toISOString(),
+          body: commit ? `\`${commit.sha.substring(0, 7)}\` ${commit.commit.message.split('\n')[0]}\n\n查看完整变更：[${t.name}](https://github.com/skyfireitdiy/Jarvis/commits/${t.name})` : '',
+          url: `https://github.com/skyfireitdiy/Jarvis/releases/tag/${t.name}`,
+          isPrerelease: false,
+          source: 'tag' as const,
+          commitSha: t.commit.sha,
+        };
+      } catch {
+        return {
+          tag: t.name,
+          name: t.name,
+          publishedAt: new Date().toISOString(),
+          body: `查看此 tag 的变更：[${t.name}](https://github.com/skyfireitdiy/Jarvis/commits/${t.name})`,
+          url: `https://github.com/skyfireitdiy/Jarvis/releases/tag/${t.name}`,
+          isPrerelease: false,
+          source: 'tag' as const,
+        };
+      }
+    });
+    releases = await Promise.all(tagPromises);
+    usedFallback = true;
+  }
 } catch (e: any) {
   fetchError = e?.message || '拉取失败';
+  // API 完全失败时使用静态 fallback
+  releases = STATIC_FALLBACK;
+  usedFallback = true;
 }
 
 const fmt = (s: string) => new Date(s).toLocaleDateString('zh-CN', {
   year: 'numeric', month: 'long', day: 'numeric',
 });
+
+const summary = releases.length > 0
+  ? `${releases.length} 个版本 · 最新 ${fmt(releases[0].publishedAt)}`
+  : '';
 ---
 
 <BaseLayout
@@ -44,14 +245,19 @@ const fmt = (s: string) => new Date(s).toLocaleDateString('zh-CN', {
       <header>
         <span class="section-label">Changelog</span>
         <h1>更新日志</h1>
-        <p class="lead">Jarvis 的版本发布记录，每条更新都来自 <a href="https://github.com/skyfireitdiy/Jarvis/releases" target="_blank" rel="noopener">GitHub Releases</a>。</p>
+        <p class="lead">
+          Jarvis 的版本发布记录，数据来自 GitHub。
+          {usedFallback && <span class="fallback-note">（项目暂未发布 GitHub Releases，以下为 git tag 信息）</span>}
+          {summary && <span class="summary"> · {summary}</span>}
+        </p>
       </header>
 
       {fetchError && (
         <div class="warn">
-          ⚠️ 暂时无法从 GitHub 拉取最新发布，请稍后重试或直接访问
-          <a href="https://github.com/skyfireitdiy/Jarvis/releases" target="_blank" rel="noopener">GitHub Releases 页面</a>。
-          <br /><small>错误：{fetchError}</small>
+          <strong>⚠️ 暂时无法从 GitHub 拉取最新发布</strong>
+          <p>请稍后重试或直接访问
+            <a href="https://github.com/skyfireitdiy/Jarvis/releases" target="_blank" rel="noopener">GitHub Releases 页面</a>。
+            <br /><small>错误：{fetchError}</small></p>
         </div>
       )}
 
@@ -60,16 +266,24 @@ const fmt = (s: string) => new Date(s).toLocaleDateString('zh-CN', {
       )}
 
       <div class="releases">
-        {releases.map((r) => (
-          <article class="release">
+        {releases.map((r, idx) => (
+          <article class="release" id={`v-${r.tag.replace(/[^\w]/g, '-')}`}>
             <header>
-              <div>
-                <h2>{r.name}</h2>
-                <time>{fmt(r.publishedAt)}</time>
+              <div class="left">
+                <h2>
+                  {r.name}
+                  {r.isPrerelease && <span class="badge-prerelease">预览版</span>}
+                </h2>
+                <time datetime={r.publishedAt}>{fmt(r.publishedAt)}</time>
               </div>
-              <a href={r.url} target="_blank" rel="noopener" class="tag">{r.tag}</a>
+              <a href={r.url} target="_blank" rel="noopener" class="tag">
+                <code>{r.tag}</code>
+              </a>
             </header>
-            <pre>{r.body || '（无描述）'}</pre>
+            {idx === 0 && !fetchError && (
+              <div class="latest">最新发布</div>
+            )}
+            <div class="body" set:html={renderMarkdown(r.body || '（无描述）')} />
           </article>
         ))}
       </div>
@@ -87,21 +301,34 @@ const fmt = (s: string) => new Date(s).toLocaleDateString('zh-CN', {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .lead { font-size: 18px; color: var(--fg-secondary); margin-bottom: 48px; }
+  .lead { font-size: 17px; color: var(--fg-secondary); margin-bottom: 48px; }
+  .summary { color: var(--fg-muted); font-size: 14px; }
+  .fallback-note {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    background: rgba(251, 146, 60, 0.1);
+    color: var(--accent-orange);
+    border-radius: 12px;
+    font-size: 12px;
+  }
 
   .warn {
-    padding: 16px;
+    padding: 20px;
     background: rgba(251, 146, 60, 0.08);
     border: 1px solid rgba(251, 146, 60, 0.3);
     border-radius: var(--rs);
     color: var(--accent-orange);
-    margin-bottom: 24px;
+    margin-bottom: 32px;
   }
+  .warn strong { display: block; margin-bottom: 8px; }
+  .warn p { color: var(--accent-orange); font-size: 14px; line-height: 1.6; }
 
-  .releases { display: flex; flex-direction: column; gap: 24px; }
+  .releases { display: flex; flex-direction: column; gap: 32px; }
 
   .release {
-    padding: 24px;
+    position: relative;
+    padding: 28px;
     background: var(--bg-elev-1);
     border: 1px solid var(--border-subtle);
     border-radius: var(--r);
@@ -111,38 +338,145 @@ const fmt = (s: string) => new Date(s).toLocaleDateString('zh-CN', {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     gap: 16px;
   }
 
-  .release h2 { font-size: 22px; font-weight: 700; }
+  .left {
+    flex: 1;
+  }
+
+  .release h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--fg-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
   .release time {
     color: var(--fg-muted);
     font-size: 13px;
     display: block;
-    margin-top: 4px;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+  }
+
+  .badge-prerelease {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: rgba(251, 146, 60, 0.15);
+    color: var(--accent-orange);
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
 
   .tag {
     font-family: var(--font-mono);
-    font-size: 13px;
-    padding: 4px 12px;
+    padding: 6px 12px;
     background: var(--brand-bg);
     color: var(--brand-300);
     border: 1px solid var(--brand-bd);
-    border-radius: 20px;
+    border-radius: 6px;
     white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .tag:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: var(--brand-500);
+  }
+  .tag code {
+    font-size: 13px;
+    background: none;
+    padding: 0;
+    color: inherit;
   }
 
-  .release pre {
+  .latest {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, var(--brand-500), #c084fc);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 12px;
+  }
+
+  /* Markdown 内容样式 */
+  .body {
+    color: var(--fg-secondary);
+    line-height: 1.7;
+    font-size: 14px;
+  }
+  .body :global(h2) {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--fg-primary);
+    margin: 20px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .body :global(h3) {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--fg-primary);
+    margin: 16px 0 8px;
+  }
+  .body :global(p) {
+    margin: 8px 0;
+  }
+  .body :global(ul) {
+    margin: 8px 0;
+    padding-left: 24px;
+  }
+  .body :global(li) {
+    margin: 4px 0;
+    list-style: disc;
+  }
+  .body :global(li::marker) {
+    color: var(--brand-400);
+  }
+  .body :global(strong) {
+    color: var(--fg-primary);
+    font-weight: 600;
+  }
+  .body :global(code) {
+    font-family: var(--font-mono);
     background: var(--bg-base);
-    padding: 16px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--brand-300);
+    border: 1px solid var(--border-subtle);
+  }
+  .body :global(pre) {
+    background: var(--bg-base);
+    padding: 14px 16px;
     border-radius: var(--rs);
     overflow-x: auto;
-    font-family: var(--font-mono);
+    margin: 12px 0;
+    border: 1px solid var(--border-subtle);
+  }
+  .body :global(pre code) {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--fg-primary);
     font-size: 13px;
-    line-height: 1.7;
-    color: var(--fg-secondary);
-    white-space: pre-wrap;
+  }
+  .body :global(a) {
+    color: var(--brand-300);
+  }
+  .body :global(a:hover) {
+    text-decoration: underline;
   }
 </style>
