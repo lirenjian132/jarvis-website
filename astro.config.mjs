@@ -29,6 +29,12 @@ export default defineConfig({
       editLink: {
         baseUrl: 'https://github.com/skyfireitdiy/Jarvis/edit/main/src/content/docs/',
       },
+      expressiveCode: {
+        defaultProps: {
+          wrap: true,
+          showLineNumbers: false,
+        },
+      },
       customCss: ['./src/styles/global.css'],
     }),
   ],

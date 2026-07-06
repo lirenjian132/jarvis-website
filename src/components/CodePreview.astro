@@ -3,19 +3,16 @@ const tabs = [
   {
     id: 'cli',
     label: 'CLI',
-    screenshot: '/Jarvis/screenshots/cli.png',
     desc: '终端里的私人 AI 助手，jvs / jca / jsec 三件套',
   },
   {
     id: 'web',
     label: 'Web 网关',
-    screenshot: '/Jarvis/screenshots/web.png',
     desc: '浏览器访问，支持多节点分布式部署',
   },
   {
     id: 'vscode',
     label: 'VSCode',
-    screenshot: '/Jarvis/screenshots/vscode.png',
     desc: '侧边栏、聊天面板、终端面板深度集成',
   },
 ];
@@ -43,12 +40,181 @@ const tabs = [
         ))}
       </div>
       <div class="tab-panels">
-        {tabs.map((t, i) => (
-          <div class={`tab-panel ${i === 0 ? 'active' : ''}`} data-panel={t.id} role="tabpanel">
-            <img src={t.screenshot} alt={t.label} loading="lazy" />
-            <p class="tab-desc">{t.desc}</p>
+        {/* CLI Tab */}
+        <div class="tab-panel active" data-panel="cli" role="tabpanel">
+          <div class="mock cli-mock">
+            <div class="mock-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="mock-title">~/my-project — jvs</span>
+            </div>
+            <div class="mock-body cli-body">
+              <div><span class="prompt">$</span> <span class="cmd">jvs</span></div>
+              <div class="out muted">⚡ Jarvis AI 助手 v0.1.0 已启动</div>
+              <div class="out muted">📁 检测到项目: <span class="hl">my-awesome-app</span> (Python)</div>
+              <div class="out muted">🔧 加载工具: git, shell, static-analysis, file-ops</div>
+              <br/>
+              <div><span class="prompt">❯</span> 帮我看看这个项目的架构</div>
+              <div class="out">🔍 扫描代码结构中...</div>
+              <div class="out">✓ 已识别 <span class="hl">23</span> 个模块、<span class="hl">47</span> 个 API</div>
+              <div class="out">✓ 技术栈: FastAPI + SQLAlchemy + Celery</div>
+              <div class="out">✓ 入口: <span class="hl">src/main.py</span> · 测试覆盖 <span class="hl-good">78%</span></div>
+              <br/>
+              <div><span class="prompt">❯</span> 给我 src/api/users.py 加个 type hints</div>
+              <div class="out">📝 已读取 src/api/users.py (148 行)</div>
+              <div class="out">⚙️  生成补丁中...</div>
+              <div class="out ok">✓ 已应用补丁 · +24 行 type annotations</div>
+              <div class="out">🔬 静态检查通过 · 0 errors</div>
+              <br/>
+              <div><span class="prompt">❯</span> <span class="cursor">▌</span></div>
+            </div>
           </div>
-        ))}
+          <p class="tab-desc">{tabs[0].desc}</p>
+        </div>
+
+        {/* Web Tab */}
+        <div class="tab-panel" data-panel="web" role="tabpanel">
+          <div class="mock web-mock">
+            <div class="mock-bar web-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="web-url">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                https://jarvis.local:8000
+              </span>
+              <span class="web-actions">
+                <span class="web-dot"></span>
+                <span class="web-dot"></span>
+                <span class="web-dot"></span>
+              </span>
+            </div>
+            <div class="mock-body web-body">
+              <aside class="web-sidebar">
+                <div class="web-logo">
+                  <span class="web-logo-j">J</span>
+                  <span>Jarvis</span>
+                </div>
+                <div class="web-section-label">Agent</div>
+                <div class="web-agent active">
+                  <span class="web-agent-dot"></span>
+                  <span>code-reviewer</span>
+                  <span class="web-status">running</span>
+                </div>
+                <div class="web-agent">
+                  <span class="web-agent-dot idle"></span>
+                  <span>doc-writer</span>
+                </div>
+                <div class="web-agent">
+                  <span class="web-agent-dot idle"></span>
+                  <span>test-runner</span>
+                </div>
+                <div class="web-section-label">历史</div>
+                <div class="web-history">
+                  <div>📝 PR #234 review</div>
+                  <div>📝 文档更新</div>
+                  <div>📝 重构 users.py</div>
+                </div>
+              </aside>
+              <main class="web-main">
+                <div class="web-header">
+                  <strong>code-reviewer</strong>
+                  <span class="web-badge">running</span>
+                </div>
+                <div class="web-thread">
+                  <div class="web-msg user">
+                    <div class="web-bubble">审查当前分支与 main 的差异</div>
+                  </div>
+                  <div class="web-msg agent">
+                    <div class="web-bubble">
+                      ✓ <strong>发现 3 个问题</strong><br/>
+                      <span class="web-sev critical">🔴 Critical</span> src/api/auth.py:42 缺少事务回滚<br/>
+                      <span class="web-sev warning">🟡 Warning</span> src/utils/parser.py:18 未处理 None<br/>
+                      <span class="web-sev info">🟢 Info</span> 建议提取 helper 函数
+                    </div>
+                  </div>
+                </div>
+                <div class="web-input">
+                  <span>输入任务...</span>
+                  <span class="web-send">↵</span>
+                </div>
+              </main>
+            </div>
+          </div>
+          <p class="tab-desc">{tabs[1].desc}</p>
+        </div>
+
+        {/* VSCode Tab */}
+        <div class="tab-panel" data-panel="vscode" role="tabpanel">
+          <div class="mock vscode-mock">
+            <div class="mock-bar vscode-bar">
+              <span class="vscode-activity">
+                <span class="vscode-act" title="Explorer">📁</span>
+                <span class="vscode-act" title="Search">🔍</span>
+                <span class="vscode-act active" title="Jarvis">🤖</span>
+                <span class="vscode-act" title="Git">⎇</span>
+                <span class="vscode-act" title="Debug">▶</span>
+              </span>
+              <span class="vscode-title">src/api/users.py — my-project</span>
+              <span class="vscode-actions">─ □ ✕</span>
+            </div>
+            <div class="mock-body vscode-body">
+              <aside class="vscode-explorer">
+                <div class="vscode-section">EXPLORER</div>
+                <div class="vscode-tree">
+                  <div>📂 my-project</div>
+                  <div class="indent-1">📂 src</div>
+                  <div class="indent-2">📂 api</div>
+                  <div class="indent-3 active">📄 users.py</div>
+                  <div class="indent-3">📄 auth.py</div>
+                  <div class="indent-2">📂 utils</div>
+                  <div class="indent-3">📄 parser.py</div>
+                  <div class="indent-2">📄 main.py</div>
+                  <div class="indent-1">📂 tests</div>
+                  <div class="indent-2">📄 test_users.py</div>
+                  <div class="indent-1">📄 pyproject.toml</div>
+                </div>
+              </aside>
+              <main class="vscode-editor">
+                <div class="vscode-tabs">
+                  <div class="vscode-tab active">users.py</div>
+                  <div class="vscode-tab">parser.py</div>
+                </div>
+                <pre class="vscode-code"><code><span class="ln">1</span>  <span class="kw">from</span> fastapi <span class="kw">import</span> APIRouter
+<span class="ln">2</span>  <span class="kw">from</span> sqlalchemy.orm <span class="kw">import</span> Session
+<span class="ln">3</span>
+<span class="ln">4</span>  router = APIRouter(prefix=<span class="str">"/users"</span>)
+<span class="ln">5</span>
+<span class="ln">6</span>  <span class="kw">def</span> <span class="fn">get_user</span>(db: <span class="type">Session</span>, user_id: <span class="type">int</span>):
+<span class="ln">7</span>      <span class="cmt"># TODO: add type hints (jarvis 建议)</span>
+<span class="ln">8</span>      user = db.query(User).filter_by(id=user_id).first()
+<span class="ln">9</span>      <span class="kw">return</span> user
+<span class="ln hi">10</span>  <span class="hl-line">+ <span class="kw">def</span> <span class="fn">create_user</span>(db: <span class="type">Session</span>, user: <span class="type">UserCreate</span>) -&gt; <span class="type">User</span>:</span>
+<span class="ln hi">11</span>  <span class="hl-line">+     <span class="kw">return</span> db.add(User(**user.dict()))</span></code></pre>
+              </main>
+              <aside class="vscode-jarvis">
+                <div class="jarvis-header">
+                  <span class="jarvis-icon">🤖</span>
+                  <strong>Jarvis</strong>
+                  <span class="jarvis-badge">working</span>
+                </div>
+                <div class="jarvis-msg">
+                  <div class="jarvis-bubble">
+                    ✓ 给 <span class="hl">users.py</span> 加了 type hints<br/>
+                    ✓ 跑了 mypy · 0 errors<br/>
+                    ✓ 跑了测试 · 23/23 通过
+                  </div>
+                </div>
+                <div class="jarvis-actions">
+                  <button class="jarvis-btn">查看 diff</button>
+                  <button class="jarvis-btn primary">应用修改</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <p class="tab-desc">{tabs[2].desc}</p>
+        </div>
       </div>
     </div>
   </div>
@@ -104,40 +270,446 @@ const tabs = [
   }
 
   .tab-btn:hover { color: var(--fg-primary); background: rgba(255,255,255,0.02); }
-
-  .tab-btn.active {
-    color: var(--brand-300);
-    background: var(--bg-elev-1);
-  }
-
+  .tab-btn.active { color: var(--brand-300); background: var(--bg-elev-1); }
   .tab-btn.active::after {
     content: '';
     position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    bottom: 0; left: 0; right: 0;
     height: 2px;
     background: var(--brand-500);
   }
 
-  .tab-panel {
-    display: none;
-    padding: 0;
-  }
-
-  .tab-panel.active {
-    display: block;
-  }
-
-  .tab-panel img {
-    width: 100%;
-    display: block;
-  }
+  .tab-panel { display: none; padding: 0; }
+  .tab-panel.active { display: block; }
 
   .tab-desc {
     padding: 16px 24px;
     color: var(--fg-secondary);
     font-size: 14px;
     border-top: 1px solid var(--border-subtle);
+    background: var(--bg-base);
+  }
+
+  /* ====== 通用 mock 框架 ====== */
+  .mock {
+    background: var(--bg-elev-2);
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .mock-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg-elev-3);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+  .mock-title {
+    margin-left: 12px;
+    color: var(--fg-muted);
+    font-size: 12px;
+    font-family: var(--font-mono);
+  }
+  .mock-body {
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* ====== CLI Mock ====== */
+  .cli-body { padding: 18px 22px; }
+  .cli-body .prompt { color: var(--brand-400); margin-right: 8px; }
+  .cli-body .cmd { color: var(--fg-primary); }
+  .cli-body .out { color: var(--fg-secondary); }
+  .cli-body .out.muted { color: var(--fg-muted); }
+  .cli-body .hl { color: var(--brand-300); }
+  .cli-body .hl-good { color: var(--accent-green); font-weight: 600; }
+  .cli-body .ok { color: var(--accent-green); }
+  .cli-body .cursor {
+    color: var(--brand-400);
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ====== Web Mock ====== */
+  .web-bar { gap: 12px; }
+  .web-url {
+    margin-left: 8px;
+    color: var(--fg-muted);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px;
+    background: var(--bg-base);
+    border-radius: 4px;
+    flex: 1;
+    max-width: 360px;
+  }
+  .web-actions {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .web-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fg-muted);
+  }
+  .web-body {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    min-height: 380px;
+  }
+  .web-sidebar {
+    background: var(--bg-base);
+    border-right: 1px solid var(--border-subtle);
+    padding: 16px 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+  }
+  .web-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--fg-primary);
+    margin-bottom: 20px;
+  }
+  .web-logo-j {
+    width: 22px; height: 22px;
+    background: linear-gradient(135deg, #818cf8, #6366f1);
+    border-radius: 5px;
+    color: white;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .web-section-label {
+    color: var(--fg-muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 14px 4px 6px;
+  }
+  .web-agent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: var(--fg-secondary);
+    cursor: default;
+    transition: background 0.15s;
+  }
+  .web-agent:hover { background: rgba(255,255,255,0.04); }
+  .web-agent.active {
+    background: rgba(99,102,241,0.15);
+    color: var(--fg-primary);
+  }
+  .web-agent-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 8px var(--accent-green);
+  }
+  .web-agent-dot.idle {
+    background: var(--fg-muted);
+    box-shadow: none;
+  }
+  .web-status {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--accent-green);
+  }
+  .web-history {
+    color: var(--fg-muted);
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .web-history > div {
+    padding: 3px 8px;
+    cursor: default;
+  }
+  .web-history > div:hover { color: var(--fg-secondary); }
+
+  .web-main {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elev-1);
+  }
+  .web-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 13px;
+    color: var(--fg-primary);
+    font-family: var(--font-sans);
+  }
+  .web-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    background: rgba(52,211,153,0.15);
+    color: var(--accent-green);
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .web-thread {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    font-family: var(--font-sans);
+  }
+  .web-msg { margin-bottom: 12px; display: flex; }
+  .web-msg.user { justify-content: flex-end; }
+  .web-msg.agent { justify-content: flex-start; }
+  .web-bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .web-msg.user .web-bubble {
+    background: var(--brand-500);
+    color: white;
+  }
+  .web-msg.agent .web-bubble {
+    background: var(--bg-elev-2);
+    color: var(--fg-primary);
+    border: 1px solid var(--border-subtle);
+  }
+  .web-sev {
+    display: inline-block;
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .web-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--fg-muted);
+    font-size: 13px;
+    font-family: var(--font-sans);
+  }
+  .web-send {
+    width: 24px; height: 24px;
+    background: var(--brand-500);
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  /* ====== VSCode Mock ====== */
+  .vscode-bar {
+    gap: 0;
+    padding: 0;
+  }
+  .vscode-activity {
+    display: flex;
+    gap: 4px;
+    padding: 0 8px;
+    border-right: 1px solid var(--border-subtle);
+    height: 36px;
+    align-items: center;
+  }
+  .vscode-act {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: var(--fg-muted);
+    font-size: 14px;
+  }
+  .vscode-act:hover { background: rgba(255,255,255,0.05); }
+  .vscode-act.active {
+    color: var(--fg-primary);
+    background: rgba(99,102,241,0.15);
+    box-shadow: inset 0 -2px 0 var(--brand-500);
+  }
+  .vscode-title {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: var(--fg-muted);
+    font-family: var(--font-sans);
+  }
+  .vscode-actions {
+    padding: 0 12px;
+    color: var(--fg-muted);
+    font-size: 12px;
+  }
+
+  .vscode-body {
+    display: grid;
+    grid-template-columns: 200px 1fr 280px;
+    min-height: 380px;
+    font-family: var(--font-sans);
+  }
+  .vscode-explorer {
+    background: var(--bg-base);
+    border-right: 1px solid var(--border-subtle);
+    padding: 8px 0;
+    font-size: 12px;
+  }
+  .vscode-section {
+    color: var(--fg-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+  }
+  .vscode-tree {
+    color: var(--fg-secondary);
+    line-height: 1.8;
+    padding: 0 6px;
+  }
+  .vscode-tree > div {
+    padding: 1px 8px;
+    border-radius: 3px;
+  }
+  .vscode-tree .indent-1 { padding-left: 22px; }
+  .vscode-tree .indent-2 { padding-left: 36px; }
+  .vscode-tree .indent-3 { padding-left: 50px; }
+  .vscode-tree .indent-3.active {
+    background: rgba(99,102,241,0.15);
+    color: var(--fg-primary);
+  }
+
+  .vscode-editor {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elev-1);
+  }
+  .vscode-tabs {
+    display: flex;
+    background: var(--bg-base);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .vscode-tab {
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    border-right: 1px solid var(--border-subtle);
+    cursor: default;
+  }
+  .vscode-tab.active {
+    color: var(--fg-primary);
+    background: var(--bg-elev-1);
+    border-top: 1px solid var(--brand-500);
+  }
+  .vscode-code {
+    flex: 1;
+    margin: 0;
+    padding: 12px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--fg-primary);
+    overflow: auto;
+  }
+  .vscode-code .ln {
+    display: inline-block;
+    width: 36px;
+    color: var(--fg-muted);
+    text-align: right;
+    padding-right: 12px;
+    user-select: none;
+  }
+  .vscode-code .kw { color: #c084fc; }
+  .vscode-code .fn { color: #60a5fa; }
+  .vscode-code .str { color: #86efac; }
+  .vscode-code .type { color: #fcd34d; }
+  .vscode-code .cmt { color: var(--fg-muted); font-style: italic; }
+  .vscode-code .hl-line {
+    display: inline-block;
+    width: 100%;
+    background: rgba(52,211,153,0.08);
+    border-left: 3px solid var(--accent-green);
+    padding-left: 4px;
+  }
+
+  .vscode-jarvis {
+    background: var(--bg-base);
+    border-left: 1px solid var(--border-subtle);
+    padding: 14px;
+    font-size: 12px;
+  }
+  .jarvis-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--fg-primary);
+  }
+  .jarvis-icon { font-size: 16px; }
+  .jarvis-badge {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 2px 8px;
+    background: rgba(52,211,153,0.15);
+    color: var(--accent-green);
+    border-radius: 10px;
+  }
+  .jarvis-msg {
+    background: var(--bg-elev-2);
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--fg-secondary);
+    line-height: 1.7;
+    border: 1px solid var(--border-subtle);
+  }
+  .jarvis-msg .hl { color: var(--brand-300); }
+  .jarvis-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .jarvis-btn {
+    flex: 1;
+    padding: 5px 10px;
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--fg-secondary);
+    border-radius: 5px;
+    font-size: 11px;
+    cursor: default;
+  }
+  .jarvis-btn.primary {
+    background: var(--brand-500);
+    color: white;
+    border-color: var(--brand-500);
+  }
+
+  @media (max-width: 900px) {
+    .web-body, .vscode-body {
+      grid-template-columns: 1fr;
+    }
+    .web-sidebar, .vscode-explorer { display: none; }
   }
 </style>

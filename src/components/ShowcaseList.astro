@@ -1,0 +1,126 @@
+---
+const showcases = [
+  {
+    emoji: '⚡',
+    title: '一行命令搞定代码审查',
+    body: '把 `jca "审查当前 PR"` 加进 CI，每次 PR 自动给出结构化报告。某团队接入后代码 review 周期从 2 天缩短到 4 小时。',
+    tag: 'CI/CD',
+  },
+  {
+    emoji: '🔍',
+    title: '安全扫描自动聚合',
+    body: '同时跑 semgrep、bandit、gitleaks、pip-audit，Jarvis 自动去重、按 CVSS 排序、生成可读的修复建议，不用再翻 4 份报告。',
+    tag: '安全',
+  },
+  {
+    emoji: '🔄',
+    title: 'C→Rust 迁移可断点续跑',
+    body: '千行级代码迁移拆成 4 个阶段，每阶段自动持久化。中途 Ctrl+C 退出，下次 `jvs "继续上次"` 无缝接着跑，不再从头开始。',
+    tag: '迁移',
+  },
+  {
+    emoji: '🧠',
+    title: '团队方法论自动沉淀',
+    body: '"上线检查清单"、"性能优化流程"、"事故复盘模板" 这些团队经验，让 Jarvis 跑一遍就能沉淀为可复用方法论，下次直接调用。',
+    tag: '协作',
+  },
+];
+---
+
+<section class="showcase">
+  <div class="ctn">
+    <div class="section-head">
+      <span class="section-label">实战场景</span>
+      <h2 class="section-title">不只是 demo —— 真实场景下的 Jarvis</h2>
+      <p class="section-desc">从代码审查到 C→Rust 迁移，看 Jarvis 怎么在真实项目里干活。</p>
+    </div>
+
+    <div class="grid">
+      {showcases.map((s) => (
+        <article class="card">
+          <span class="tag">{s.tag}</span>
+          <div class="emoji">{s.emoji}</div>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .section-head .section-desc { margin-left: auto; margin-right: auto; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    position: relative;
+    padding: 36px 32px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+    transition: all 0.25s;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brand-500), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    background: var(--bg-elev-2);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--brand-300);
+    padding: 3px 10px;
+    background: var(--brand-bg);
+    border: 1px solid var(--brand-bd);
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+
+  .emoji {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--fg-primary);
+  }
+
+  .card p {
+    color: var(--fg-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

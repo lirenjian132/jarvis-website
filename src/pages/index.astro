@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import Stats from '../components/Showcase.astro';
 import Features from '../components/Features.astro';
 import CodePreview from '../components/CodePreview.astro';
 import WhyJarvis from '../components/WhyJarvis.astro';
+import Showcase from '../components/ShowcaseList.astro';
 import UseCases from '../components/UseCases.astro';
 import Community from '../components/Community.astro';
 ---
@@ -13,9 +15,11 @@ import Community from '../components/Community.astro';
   description="本地运行、开箱即用、可深度定制的 AI 开发助手。CLI / Web / VSCode 三端可用。"
 >
   <Hero />
+  <Stats />
   <Features />
   <CodePreview />
   <WhyJarvis />
+  <Showcase />
   <UseCases />
   <Community />
 </BaseLayout>
