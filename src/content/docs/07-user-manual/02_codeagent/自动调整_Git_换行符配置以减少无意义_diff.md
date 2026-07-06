@@ -1,6 +1,6 @@
 ---
 title: "自动调整 Git 换行符配置以减少无意义 diff"
-description: "自动调整 Git 换行符配置以减少无意义 diff"
+description: "Jarvis CodeAgent：自动调整 Git 换行符配置以减少无意义 diff"
 ---
 
 # 自动调整 Git 换行符配置以减少无意义 diff

@@ -1,6 +1,6 @@
 ---
 title: "为 bash 安装智能 Shell 命令未找到处理器"
-description: "为 bash 安装智能 Shell 命令未找到处理器"
+description: "Jarvis 工具与效率：为 bash 安装智能 Shell 命令未找到处理器"
 ---
 
 # 为 bash 安装智能 Shell 命令未找到处理器

@@ -1,6 +1,6 @@
 ---
 title: "配置额外的 Agent 定义目录"
-description: "配置额外的 Agent 定义目录"
+description: "配置额外的 Agent 定义目录 —— 平台与配置 操作指南"
 ---
 
 # 配置额外的 Agent 定义目录

@@ -1,6 +1,6 @@
 ---
 title: "启动 Web 配置界面编辑配置"
-description: "启动 Web 配置界面编辑配置"
+description: "启动 Web 配置界面编辑配置 —— 平台与配置 操作指南"
 ---
 
 # 启动 Web 配置界面编辑配置

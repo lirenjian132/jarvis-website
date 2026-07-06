@@ -1,6 +1,6 @@
 ---
 title: 代码审查实战
-description: 用 Jarvis 做严格代码审查
+description: 用 jca Agent 做严格代码审查：自动化 diff 审查、报告生成、多 Agent 交叉验证
 ---
 
 ## 场景

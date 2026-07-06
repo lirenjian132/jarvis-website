@@ -1,6 +1,6 @@
 ---
 title: "在 Windows 上为代码仓库创建最小化 .gitattributes"
-description: "在 Windows 上为代码仓库创建最小化 .gitattributes"
+description: "Jarvis CodeAgent：在 Windows 上为代码仓库创建最小化 .gitattributes"
 ---
 
 # 在 Windows 上为代码仓库创建最小化 .gitattributes

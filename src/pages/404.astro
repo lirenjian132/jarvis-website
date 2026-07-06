@@ -1,4 +1,9 @@
 ---
+// 自定义品牌化 404 页面。
+// 说明：Starlight 会注入自己的 /404 路由，Astro 允许 src/pages/404.astro 覆盖它
+// （会有 router collision 警告，但功能正常，我们的版本优先生效）。
+// 不套 BaseLayout：404 页不需要 JSON-LD/OG meta，独立 head 更轻量。
+// 如未来 Astro 将 collision 升级为 hard error，可改用 Starlight 的 <StarlightPage> 方案。
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';

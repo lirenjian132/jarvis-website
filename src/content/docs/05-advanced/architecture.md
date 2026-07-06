@@ -1,6 +1,6 @@
 ---
 title: 系统架构
-description: Jarvis 的分层架构与核心模块
+description: Jarvis 分层架构与核心模块详解：Access / Agent / Core / Foundation 四层设计
 ---
 
 ## 整体分层

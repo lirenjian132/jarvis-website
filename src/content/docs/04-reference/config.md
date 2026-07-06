@@ -1,6 +1,6 @@
 ---
 title: 配置项参考
-description: 所有可配置项的完整列表
+description: Jarvis 所有可配置项的完整参考：general / llm / tools / memory / git 等分组
 ---
 
 ## `[general]`

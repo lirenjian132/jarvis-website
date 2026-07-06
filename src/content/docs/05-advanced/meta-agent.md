@@ -1,6 +1,6 @@
 ---
 title: 元代理与工具自举
-description: 用自然语言生成新工具
+description: Jarvis 元代理与工具自举机制：用自然语言生成、测试、注册新工具
 ---
 
 ## 核心思想

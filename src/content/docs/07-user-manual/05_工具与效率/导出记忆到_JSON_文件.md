@@ -1,6 +1,6 @@
 ---
 title: "导出记忆到 JSON 文件"
-description: "导出记忆到 JSON 文件"
+description: "Jarvis 工具与效率：导出记忆到 JSON 文件"
 ---
 
 # 导出记忆到 JSON 文件

@@ -1,6 +1,6 @@
 ---
 title: "自动生成 Git 提交信息"
-description: "自动生成 Git 提交信息"
+description: "Jarvis 工具与效率：自动生成 Git 提交信息"
 ---
 
 # 自动生成 Git 提交信息

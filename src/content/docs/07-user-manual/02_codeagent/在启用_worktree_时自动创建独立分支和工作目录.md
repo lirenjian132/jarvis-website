@@ -1,6 +1,6 @@
 ---
 title: "在启用 worktree 时自动创建独立分支和工作目录"
-description: "在启用 worktree 时自动创建独立分支和工作目录"
+description: "Jarvis CodeAgent：在启用 worktree 时自动创建独立分支和工作目录"
 ---
 
 # 在启用 worktree 时自动创建独立分支和工作目录

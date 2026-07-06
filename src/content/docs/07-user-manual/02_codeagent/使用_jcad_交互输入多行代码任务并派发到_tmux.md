@@ -1,6 +1,6 @@
 ---
 title: "使用 jcad 交互输入多行代码任务并派发到 tmux"
-description: "使用 jcad 交互输入多行代码任务并派发到 tmux"
+description: "使用 jcad 交互输入多行代码任务并派发到 tmux —— CodeAgent 操作指南"
 ---
 
 # 使用 jcad 交互输入多行代码任务并派发到 tmux

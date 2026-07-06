@@ -5,10 +5,10 @@
   --bg-elev-2:  #1a1a25;
   --bg-elev-3:  #232333;
 
-  /* 文本层级 */
+  /* 文本层级（--fg-muted 调亮至 #787890，对 bg-base 对比度 4.60:1 达 WCAG AA） */
   --fg-primary:   #f0f0f5;
   --fg-secondary: #8888a0;
-  --fg-muted:     #55556a;
+  --fg-muted:     #787890;
 
   /* 品牌色（紫色） */
   --brand-500: #6366f1;

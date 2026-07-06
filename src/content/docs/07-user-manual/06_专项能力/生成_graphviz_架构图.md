@@ -1,6 +1,6 @@
 ---
 title: "生成 Graphviz 架构图"
-description: "生成 Graphviz 架构图"
+description: "Jarvis 专项能力：生成 Graphviz 架构图"
 ---
 
 # 生成 Graphviz 架构图

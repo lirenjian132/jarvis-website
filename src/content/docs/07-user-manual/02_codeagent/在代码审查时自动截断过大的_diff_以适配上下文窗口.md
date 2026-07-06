@@ -1,6 +1,6 @@
 ---
 title: "在代码审查时自动截断过大的 diff 以适配上下文窗口"
-description: "在代码审查时自动截断过大的 diff 以适配上下文窗口"
+description: "Jarvis CodeAgent：在代码审查时自动截断过大的 diff 以适配上下文窗口"
 ---
 
 # 在代码审查时自动截断过大的 diff 以适配上下文窗口

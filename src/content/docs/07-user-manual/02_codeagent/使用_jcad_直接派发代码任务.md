@@ -1,6 +1,6 @@
 ---
 title: "使用 jcad 直接派发代码任务"
-description: "使用 jcad 直接派发代码任务"
+description: "使用 jcad 直接派发代码任务 —— CodeAgent 操作指南"
 ---
 
 # 使用 jcad 直接派发代码任务

@@ -9,25 +9,80 @@ const navLinks = [
 const githubUrl = 'https://github.com/skyfireitdiy/Jarvis';
 ---
 
-<nav>
+<nav aria-label="主导航">
   <div class="ctn nav-inner">
-    <a href="/Jarvis/" class="nav-logo">
-      <img src="/Jarvis/jarvis-logo.svg" alt="Jarvis" width="32" height="32" />
+    <a href="/Jarvis/" class="nav-logo" aria-label="Jarvis 首页">
+      <img src="/Jarvis/jarvis-logo.svg" alt="" width="32" height="32" />
       <span>Jarvis</span>
     </a>
-    <ul class="nav-links">
+
+    <ul class="nav-links" id="nav-links" role="menubar">
       {navLinks.map((link) => (
-        <li><a href={link.href}>{link.label}</a></li>
+        <li role="none">
+          <a href={link.href} role="menuitem">{link.label}</a>
+        </li>
       ))}
     </ul>
-    <a href={githubUrl} class="nav-cta" target="_blank" rel="noopener">
+
+    <a href={githubUrl} class="nav-cta" target="_blank" rel="noopener" aria-label="在 GitHub 上 Star Jarvis">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
       </svg>
-      Star on GitHub
+      <span class="cta-text">Star on GitHub</span>
     </a>
+
+    <button
+      class="nav-toggle"
+      id="nav-toggle"
+      type="button"
+      aria-controls="nav-links"
+      aria-expanded="false"
+      aria-label="切换菜单"
+    >
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
   </div>
 </nav>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+  if (toggle && links) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      links.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+    // 点击链接后关闭菜单
+    links.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setOpen(false));
+    });
+    // 点击菜单外区域关闭
+    links.addEventListener('click', (e) => {
+      if (e.target === links) setOpen(false);
+    });
+    // ESC 关闭
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    // 窗口 resize > 768px 时强制关闭（避免状态卡住）
+    const mq = window.matchMedia('(min-width: 769px)');
+    mq.addEventListener('change', (e) => {
+      if (e.matches && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+      }
+    });
+  }
+</script>
 
 <style>
   nav {
@@ -56,12 +111,10 @@ const githubUrl = 'https://github.com/skyfireitdiy/Jarvis';
     font-size: 20px;
     font-weight: 700;
     color: var(--fg-primary);
+    text-decoration: none;
+    z-index: 2;
   }
-
-  .nav-logo:hover {
-    color: var(--fg-primary);
-  }
-
+  .nav-logo:hover { color: var(--fg-primary); }
   .nav-logo img {
     width: 32px;
     height: 32px;
@@ -72,17 +125,18 @@ const githubUrl = 'https://github.com/skyfireitdiy/Jarvis';
     display: flex;
     gap: 32px;
     list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   .nav-links a {
     color: var(--fg-secondary);
     font-size: 14px;
     font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
   }
-
-  .nav-links a:hover {
-    color: var(--fg-primary);
-  }
+  .nav-links a:hover { color: var(--fg-primary); }
 
   .nav-cta {
     display: inline-flex;
@@ -96,17 +150,92 @@ const githubUrl = 'https://github.com/skyfireitdiy/Jarvis';
     font-size: 14px;
     font-weight: 500;
     transition: all 0.2s;
+    text-decoration: none;
   }
-
   .nav-cta:hover {
     border-color: var(--brand-500);
     color: var(--brand-300);
     background: var(--brand-bg);
   }
 
+  /* 汉堡菜单按钮（仅移动端显示） */
+  .nav-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: border-color 0.2s;
+    z-index: 2;
+  }
+  .nav-toggle:hover { border-color: var(--border-hover); }
+  .nav-toggle .bar {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--fg-primary);
+    border-radius: 1px;
+    transition: all 0.25s;
+    transform-origin: center;
+  }
+  /* 打开时变成 X */
+  .nav-toggle[aria-expanded='true'] .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-toggle[aria-expanded='true'] .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle[aria-expanded='true'] .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* 移动端 */
   @media (max-width: 768px) {
+    .nav-toggle { display: flex; }
+    .nav-cta .cta-text { display: none; }
+    .nav-cta {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      justify-content: center;
+    }
+
     .nav-links {
-      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 15, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+      z-index: 1;
+    }
+    .nav-links.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .nav-links li { width: 100%; text-align: center; }
+    .nav-links a {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--fg-primary);
+      display: block;
+      padding: 12px;
     }
   }
 </style>

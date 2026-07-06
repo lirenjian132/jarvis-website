@@ -1,6 +1,6 @@
 ---
 title: "通过 MCP 配置接入外部工具"
-description: "通过 MCP 配置接入外部工具"
+description: "Jarvis 平台与配置：通过 MCP 配置接入外部工具"
 ---
 
 # 通过 MCP 配置接入外部工具

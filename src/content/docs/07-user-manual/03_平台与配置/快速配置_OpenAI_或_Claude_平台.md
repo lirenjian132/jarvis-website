@@ -1,6 +1,6 @@
 ---
 title: "快速配置 OpenAI 或 Claude 平台"
-description: "快速配置 OpenAI 或 Claude 平台"
+description: "Jarvis 平台与配置：快速配置 OpenAI 或 Claude 平台"
 ---
 
 # 快速配置 OpenAI 或 Claude 平台

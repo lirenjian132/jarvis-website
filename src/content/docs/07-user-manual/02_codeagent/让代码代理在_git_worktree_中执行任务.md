@@ -1,6 +1,6 @@
 ---
 title: "让代码代理在 Git Worktree 中执行任务"
-description: "让代码代理在 Git Worktree 中执行任务"
+description: "Jarvis CodeAgent：让代码代理在 Git Worktree 中执行任务"
 ---
 
 # 让代码代理在 Git Worktree 中执行任务

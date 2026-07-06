@@ -1,6 +1,6 @@
 ---
 title: 常见问题
-description: 使用 Jarvis 过程中的常见疑问
+description: Jarvis 使用过程中的常见疑问：安装、使用、性能、贡献相关 FAQ
 ---
 
 ## 安装相关

@@ -1,6 +1,6 @@
 ---
 title: "启动 OpenAI 兼容 API 服务"
-description: "启动 OpenAI 兼容 API 服务"
+description: "启动 OpenAI 兼容 API 服务 —— 平台与配置 操作指南"
 ---
 
 # 启动 OpenAI 兼容 API 服务

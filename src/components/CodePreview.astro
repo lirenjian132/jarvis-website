@@ -27,13 +27,16 @@ const tabs = [
     </div>
 
     <div class="tabs" data-tabs>
-      <div class="tab-buttons" role="tablist">
+      <div class="tab-buttons" role="tablist" aria-label="访问方式选择">
         {tabs.map((t, i) => (
           <button
             class={`tab-btn ${i === 0 ? 'active' : ''}`}
             data-tab={t.id}
+            id={`tab-${t.id}`}
             role="tab"
             aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${t.id}`}
+            tabindex={i === 0 ? '0' : '-1'}
           >
             {t.label}
           </button>
@@ -41,7 +44,7 @@ const tabs = [
       </div>
       <div class="tab-panels">
         {/* CLI Tab */}
-        <div class="tab-panel active" data-panel="cli" role="tabpanel">
+        <div class="tab-panel active" data-panel="cli" role="tabpanel" id="panel-cli" aria-labelledby="tab-cli">
           <div class="mock cli-mock">
             <div class="mock-bar">
               <span class="dot red"></span>
@@ -51,7 +54,7 @@ const tabs = [
             </div>
             <div class="mock-body cli-body">
               <div><span class="prompt">$</span> <span class="cmd">jvs</span></div>
-              <div class="out muted">⚡ Jarvis AI 助手 v0.1.0 已启动</div>
+              <div class="out muted">⚡ Jarvis AI 助手 v3.1.22 已启动</div>
               <div class="out muted">📁 检测到项目: <span class="hl">my-awesome-app</span> (Python)</div>
               <div class="out muted">🔧 加载工具: git, shell, static-analysis, file-ops</div>
               <br/>
@@ -74,7 +77,7 @@ const tabs = [
         </div>
 
         {/* Web Tab */}
-        <div class="tab-panel" data-panel="web" role="tabpanel">
+        <div class="tab-panel" data-panel="web" role="tabpanel" id="panel-web" aria-labelledby="tab-web" hidden>
           <div class="mock web-mock">
             <div class="mock-bar web-bar">
               <span class="dot red"></span>
@@ -146,7 +149,7 @@ const tabs = [
         </div>
 
         {/* VSCode Tab */}
-        <div class="tab-panel" data-panel="vscode" role="tabpanel">
+        <div class="tab-panel" data-panel="vscode" role="tabpanel" id="panel-vscode" aria-labelledby="tab-vscode" hidden>
           <div class="mock vscode-mock">
             <div class="mock-bar vscode-bar">
               <span class="vscode-activity">
@@ -222,20 +225,47 @@ const tabs = [
 
 <script>
   document.querySelectorAll('[data-tabs]').forEach((root) => {
-    const btns = root.querySelectorAll<HTMLButtonElement>('.tab-btn');
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('.tab-btn'));
     const panels = root.querySelectorAll<HTMLDivElement>('.tab-panel');
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        btns.forEach((b) => {
-          b.classList.toggle('active', b.dataset.tab === target);
-          b.setAttribute('aria-selected', String(b.dataset.tab === target));
-        });
-        panels.forEach((p) => {
-          p.classList.toggle('active', p.dataset.panel === target);
-        });
+
+    const activate = (target: string) => {
+      btns.forEach((b) => {
+        const selected = b.dataset.tab === target;
+        b.classList.toggle('active', selected);
+        b.setAttribute('aria-selected', String(selected));
+        b.tabIndex = selected ? 0 : -1; // roving tabindex
       });
+      panels.forEach((p) => {
+        const visible = p.dataset.panel === target;
+        p.classList.toggle('active', visible);
+        if (visible) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', '');
+      });
+    };
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => activate(btn.dataset.tab!));
     });
+
+    // WAI-ARIA Tabs 键盘交互：方向键移动焦点，Home/End 跳首尾
+    const onKeydown = (e: KeyboardEvent) => {
+      const idx = btns.indexOf(document.activeElement as HTMLButtonElement);
+      if (idx === -1) return;
+      let next = idx;
+      switch (e.key) {
+        case 'ArrowRight': next = (idx + 1) % btns.length; break;
+        case 'ArrowLeft':  next = (idx - 1 + btns.length) % btns.length; break;
+        case 'Home':       next = 0; break;
+        case 'End':        next = btns.length - 1; break;
+        default: return;
+      }
+      e.preventDefault();
+      const target = btns[next].dataset.tab!;
+      activate(target);
+      btns[next].focus();
+    };
+
+    root.querySelector<HTMLElement>('.tab-buttons')?.addEventListener('keydown', onKeydown);
   });
 </script>
 
@@ -279,7 +309,9 @@ const tabs = [
     background: var(--brand-500);
   }
 
-  .tab-panel { display: none; padding: 0; }
+  /* 非激活 panel 用原生 hidden 属性隐藏；active 仅为样式钩子 */
+  .tab-panel { padding: 0; }
+  .tab-panel[hidden] { display: none; }
   .tab-panel.active { display: block; }
 
   .tab-desc {

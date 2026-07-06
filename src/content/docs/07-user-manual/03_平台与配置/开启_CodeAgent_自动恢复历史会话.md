@@ -1,6 +1,6 @@
 ---
 title: "开启 CodeAgent 自动恢复历史会话"
-description: "开启 CodeAgent 自动恢复历史会话"
+description: "Jarvis 平台与配置：开启 CodeAgent 自动恢复历史会话"
 ---
 
 # 开启 CodeAgent 自动恢复历史会话

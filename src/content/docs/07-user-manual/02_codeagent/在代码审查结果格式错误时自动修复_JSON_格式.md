@@ -1,6 +1,6 @@
 ---
 title: "在代码审查结果格式错误时自动修复 JSON 格式"
-description: "在代码审查结果格式错误时自动修复 JSON 格式"
+description: "Jarvis CodeAgent：在代码审查结果格式错误时自动修复 JSON 格式"
 ---
 
 # 在代码审查结果格式错误时自动修复 JSON 格式

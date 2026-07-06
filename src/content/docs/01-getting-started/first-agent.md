@@ -1,6 +1,6 @@
 ---
 title: 第一个真实任务
-description: 让 Agent 帮你分析一个真实项目
+description: 用 Jarvis Agent 分析一个陌生项目，从概览到改造建议的完整流程
 ---
 
 这一节我们用一个真实项目走一遍完整流程。

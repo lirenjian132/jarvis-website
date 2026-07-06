@@ -1,6 +1,6 @@
 ---
 title: "调整代码 diff 的展示模式"
-description: "调整代码 diff 的展示模式"
+description: "调整代码 diff 的展示模式 —— 平台与配置 操作指南"
 ---
 
 # 调整代码 diff 的展示模式

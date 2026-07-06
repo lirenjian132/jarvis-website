@@ -1,6 +1,6 @@
 ---
 title: "在恢复会话前检查历史消息是否超出当前模型 token 限制"
-description: "在恢复会话前检查历史消息是否超出当前模型 token 限制"
+description: "Jarvis 通用 Agent：在恢复会话前检查历史消息是否超出当前模型 token 限制"
 ---
 
 # 在恢复会话前检查历史消息是否超出当前模型 token 限制

@@ -1,6 +1,6 @@
 ---
 title: "查询已知漏洞与 CVE"
-description: "查询已知漏洞与 CVE"
+description: "Jarvis 专项能力：查询已知漏洞与 CVE"
 ---
 
 # 查询已知漏洞与 CVE

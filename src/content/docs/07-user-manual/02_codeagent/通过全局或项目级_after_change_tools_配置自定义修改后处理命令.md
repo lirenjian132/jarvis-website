@@ -1,6 +1,6 @@
 ---
 title: "通过全局或项目级 after_change_tools 配置自定义修改后处理命令"
-description: "通过全局或项目级 after_change_tools 配置自定义修改后处理命令"
+description: "Jarvis CodeAgent：通过全局或项目级 after_change_tools 配置自定义修改后处理命令"
 ---
 
 # 通过全局或项目级 after_change_tools 配置自定义修改后处理命令

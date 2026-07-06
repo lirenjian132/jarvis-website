@@ -1,6 +1,6 @@
 ---
 title: "在 VSCode 插件中查看 Agent 列表与节点归属"
-description: "在 VSCode 插件中查看 Agent 列表与节点归属"
+description: "在 VSCode 插件中查看 Agent 列表与节点归属 —— VSCode 插件 操作指南"
 ---
 
 # 在 VSCode 插件中查看 Agent 列表与节点归属

@@ -1,6 +1,6 @@
 ---
 title: "调整大文件 diff 的展示阈值"
-description: "调整大文件 diff 的展示阈值"
+description: "调整大文件 diff 的展示阈值 —— 平台与配置 操作指南"
 ---
 
 # 调整大文件 diff 的展示阈值

@@ -1,6 +1,6 @@
 ---
 title: "用自然语言生成 Shell 命令"
-description: "用自然语言生成 Shell 命令"
+description: "Jarvis 工具与效率：用自然语言生成 Shell 命令"
 ---
 
 # 用自然语言生成 Shell 命令

@@ -1,6 +1,6 @@
 ---
 title: "在启用 worktree 时自动为主仓库未提交改动创建提交"
-description: "在启用 worktree 时自动为主仓库未提交改动创建提交"
+description: "Jarvis CodeAgent：在启用 worktree 时自动为主仓库未提交改动创建提交"
 ---
 
 # 在启用 worktree 时自动为主仓库未提交改动创建提交

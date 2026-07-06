@@ -1,6 +1,6 @@
 ---
 title: "通过 commit 检查重构一致性"
-description: "通过 commit 检查重构一致性"
+description: "Jarvis 专项能力：通过 commit 检查重构一致性"
 ---
 
 # 通过 commit 检查重构一致性

@@ -1,6 +1,6 @@
 ---
 title: 命令清单
-description: 所有 CLI 命令的完整参考
+description: Jarvis 所有 CLI 命令的完整参考：通用 / 代码 Agent / 安全分析 / Web 网关
 ---
 
 ## 通用命令

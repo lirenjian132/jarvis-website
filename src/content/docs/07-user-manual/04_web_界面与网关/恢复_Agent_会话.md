@@ -1,6 +1,6 @@
 ---
 title: "恢复 Agent 会话"
-description: "恢复 Agent 会话"
+description: "恢复 Agent 会话 —— Web 界面与网关 操作指南"
 ---
 
 # 恢复 Agent 会话

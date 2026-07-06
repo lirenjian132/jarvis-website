@@ -1,6 +1,6 @@
 ---
 title: "控制 diff 是否显示行号"
-description: "控制 diff 是否显示行号"
+description: "Jarvis 平台与配置：控制 diff 是否显示行号"
 ---
 
 # 控制 diff 是否显示行号

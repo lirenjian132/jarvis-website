@@ -1,6 +1,6 @@
 ---
 title: 安全分析实战
-description: 用 jsec 做安全扫描与报告聚合
+description: 用 jsec 做安全扫描：集成 semgrep / bandit / gitleaks / pip-audit，自动聚合报告
 ---
 
 ## 启动

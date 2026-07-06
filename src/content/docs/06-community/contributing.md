@@ -1,6 +1,6 @@
 ---
 title: 贡献指南
-description: 如何参与 Jarvis 项目
+description: 如何参与 Jarvis 开源项目：贡献方式、开发流程、提交规范与行为准则
 ---
 
 ## 贡献方式

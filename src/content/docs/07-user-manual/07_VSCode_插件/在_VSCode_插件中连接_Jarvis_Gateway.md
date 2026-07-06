@@ -1,6 +1,6 @@
 ---
 title: "在 VSCode 插件中连接 Jarvis Gateway"
-description: "在 VSCode 插件中连接 Jarvis Gateway"
+description: "在 VSCode 插件中连接 Jarvis Gateway —— VSCode 插件 操作指南"
 ---
 
 # 在 VSCode 插件中连接 Jarvis Gateway

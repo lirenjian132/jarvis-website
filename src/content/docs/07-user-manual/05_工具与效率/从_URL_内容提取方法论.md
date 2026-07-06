@@ -1,6 +1,6 @@
 ---
 title: "从 URL 内容提取方法论"
-description: "从 URL 内容提取方法论"
+description: "Jarvis 工具与效率：从 URL 内容提取方法论"
 ---
 
 # 从 URL 内容提取方法论

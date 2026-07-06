@@ -3,7 +3,7 @@ title: 安装详解
 description: 全平台安装指南（Linux / macOS / Windows / Docker）
 ---
 
-详细的安装说明请参考 [官网安装页面](/install/)。下面是简要摘要。
+详细的安装说明请参考 [官网安装页面](/Jarvis/install/)。下面是简要摘要。
 
 ## 系统要求
 

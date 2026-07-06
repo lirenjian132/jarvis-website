@@ -1,6 +1,6 @@
 ---
 title: 自定义工具
-description: 扩展 Jarvis 的工具集
+description: 扩展 Jarvis 工具集：手写工具、meta_agent 自举工具、MCP 协议集成
 ---
 
 ## 工具的本质

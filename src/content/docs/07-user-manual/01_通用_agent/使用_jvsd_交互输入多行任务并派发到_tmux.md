@@ -1,6 +1,6 @@
 ---
 title: "使用 jvsd 交互输入多行任务并派发到 tmux"
-description: "使用 jvsd 交互输入多行任务并派发到 tmux"
+description: "使用 jvsd 交互输入多行任务并派发到 tmux —— 通用 Agent 操作指南"
 ---
 
 # 使用 jvsd 交互输入多行任务并派发到 tmux

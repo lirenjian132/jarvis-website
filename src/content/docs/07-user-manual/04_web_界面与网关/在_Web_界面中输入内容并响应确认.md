@@ -1,6 +1,6 @@
 ---
 title: "在 Web 界面中输入内容并响应确认"
-description: "在 Web 界面中输入内容并响应确认"
+description: "在 Web 界面中输入内容并响应确认 —— Web 界面与网关 操作指南"
 ---
 
 # 在 Web 界面中输入内容并响应确认

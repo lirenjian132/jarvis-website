@@ -1,6 +1,6 @@
 ---
 title: "在 worktree 中共享运行时 .jarvis 数据但隔离规则文件"
-description: "在 worktree 中共享运行时 .jarvis 数据但隔离规则文件"
+description: "在 worktree 中共享运行时 .jarvis 数据但隔离规则文件 —— CodeAgent 操作指南"
 ---
 
 # 在 worktree 中共享运行时 .jarvis 数据但隔离规则文件

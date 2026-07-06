@@ -1,6 +1,6 @@
 ---
 title: "在 Agent 运行中发起人工介入"
-description: "在 Agent 运行中发起人工介入"
+description: "在 Agent 运行中发起人工介入 —— Web 界面与网关 操作指南"
 ---
 
 # 在 Agent 运行中发起人工介入

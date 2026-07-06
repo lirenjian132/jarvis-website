@@ -1,6 +1,6 @@
 ---
 title: "渲染架构图 PNG"
-description: "渲染架构图 PNG"
+description: "Jarvis 专项能力：渲染架构图 PNG"
 ---
 
 # 渲染架构图 PNG

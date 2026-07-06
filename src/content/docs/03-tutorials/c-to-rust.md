@@ -1,6 +1,6 @@
 ---
 title: C → Rust 迁移
-description: 流水线式迁移，支持断点续跑
+description: 用 Jarvis 做大规模 C→Rust 迁移：分阶段执行、断点续跑、迁移报告自动生成
 ---
 
 ## 为什么需要流水线

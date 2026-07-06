@@ -1,6 +1,6 @@
 ---
 title: "自动更新 .gitignore 以补充默认忽略规则"
-description: "自动更新 .gitignore 以补充默认忽略规则"
+description: "Jarvis CodeAgent：自动更新 .gitignore 以补充默认忽略规则"
 ---
 
 # 自动更新 .gitignore 以补充默认忽略规则

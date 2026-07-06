@@ -1,6 +1,6 @@
 ---
 title: "为 Git 提交信息添加后缀"
-description: "为 Git 提交信息添加后缀"
+description: "Jarvis 工具与效率：为 Git 提交信息添加后缀"
 ---
 
 # 为 Git 提交信息添加后缀

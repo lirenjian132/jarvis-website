@@ -1,6 +1,6 @@
 ---
 title: "使用密码登录 Web Gateway"
-description: "使用密码登录 Web Gateway"
+description: "使用密码登录 Web Gateway —— Web 界面与网关 操作指南"
 ---
 
 # 使用密码登录 Web Gateway

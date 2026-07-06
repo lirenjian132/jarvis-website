@@ -1,6 +1,6 @@
 ---
 title: "在 Web 界面中查看 Agent 所属节点"
-description: "在 Web 界面中查看 Agent 所属节点"
+description: "在 Web 界面中查看 Agent 所属节点 —— Web 界面与网关 操作指南"
 ---
 
 # 在 Web 界面中查看 Agent 所属节点

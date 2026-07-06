@@ -1,6 +1,6 @@
 ---
 title: "在浏览器中连接 Jarvis Gateway"
-description: "在浏览器中连接 Jarvis Gateway"
+description: "在浏览器中连接 Jarvis Gateway —— Web 界面与网关 操作指南"
 ---
 
 # 在浏览器中连接 Jarvis Gateway

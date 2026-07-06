@@ -1,6 +1,6 @@
 ---
 title: "查看 Agent 的运行状态"
-description: "查看 Agent 的运行状态"
+description: "查看 Agent 的运行状态 —— Web 界面与网关 操作指南"
 ---
 
 # 查看 Agent 的运行状态

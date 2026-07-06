@@ -1,6 +1,6 @@
 ---
 title: 配置文件
-description: .jarvis/ 目录与配置项详解
+description: Jarvis 配置目录结构、config.toml 详解、Agent 定义与环境变量优先级
 ---
 
 ## 配置目录结构

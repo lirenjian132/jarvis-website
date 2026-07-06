@@ -1,6 +1,6 @@
 ---
 title: "Node 模式部署与联调手册"
-description: "Node 模式部署与联调手册"
+description: "Jarvis Web 界面与网关：Node 模式部署与联调手册"
 ---
 
 # Node 模式部署与联调手册

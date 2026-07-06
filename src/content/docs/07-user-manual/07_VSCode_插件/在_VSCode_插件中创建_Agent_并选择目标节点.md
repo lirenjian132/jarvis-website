@@ -1,6 +1,6 @@
 ---
 title: "在 VSCode 插件中创建 Agent 并选择目标节点"
-description: "在 VSCode 插件中创建 Agent 并选择目标节点"
+description: "在 VSCode 插件中创建 Agent 并选择目标节点 —— VSCode 插件 操作指南"
 ---
 
 # 在 VSCode 插件中创建 Agent 并选择目标节点

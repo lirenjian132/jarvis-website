@@ -1,6 +1,6 @@
 ---
 title: "使用 jvsd 直接派发单行任务"
-description: "使用 jvsd 直接派发单行任务"
+description: "使用 jvsd 直接派发单行任务 —— 通用 Agent 操作指南"
 ---
 
 # 使用 jvsd 直接派发单行任务

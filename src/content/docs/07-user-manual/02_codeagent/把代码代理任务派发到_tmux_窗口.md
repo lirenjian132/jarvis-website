@@ -1,6 +1,6 @@
 ---
 title: "把代码代理任务派发到 tmux 窗口"
-description: "把代码代理任务派发到 tmux 窗口"
+description: "Jarvis CodeAgent：把代码代理任务派发到 tmux 窗口"
 ---
 
 # 把代码代理任务派发到 tmux 窗口

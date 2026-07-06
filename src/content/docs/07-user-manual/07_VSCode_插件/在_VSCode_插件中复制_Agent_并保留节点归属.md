@@ -1,6 +1,6 @@
 ---
 title: "在 VSCode 插件中复制 Agent 并保留节点归属"
-description: "在 VSCode 插件中复制 Agent 并保留节点归属"
+description: "在 VSCode 插件中复制 Agent 并保留节点归属 —— VSCode 插件 操作指南"
 ---
 
 # 在 VSCode 插件中复制 Agent 并保留节点归属

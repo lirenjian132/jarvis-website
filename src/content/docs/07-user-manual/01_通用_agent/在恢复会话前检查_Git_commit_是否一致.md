@@ -1,6 +1,6 @@
 ---
 title: "在恢复会话前检查 Git commit 是否一致"
-description: "在恢复会话前检查 Git commit 是否一致"
+description: "Jarvis 通用 Agent：在恢复会话前检查 Git commit 是否一致"
 ---
 
 # 在恢复会话前检查 Git commit 是否一致

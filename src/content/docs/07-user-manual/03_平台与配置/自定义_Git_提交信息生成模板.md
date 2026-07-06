@@ -1,6 +1,6 @@
 ---
 title: "自定义 Git 提交信息生成模板"
-description: "自定义 Git 提交信息生成模板"
+description: "Jarvis 平台与配置：自定义 Git 提交信息生成模板"
 ---
 
 # 自定义 Git 提交信息生成模板

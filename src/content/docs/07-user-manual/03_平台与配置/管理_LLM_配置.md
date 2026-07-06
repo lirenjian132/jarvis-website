@@ -1,6 +1,6 @@
 ---
 title: "管理 LLM 配置"
-description: "管理 LLM 配置"
+description: "管理 LLM 配置 —— 平台与配置 操作指南"
 ---
 
 # 管理 LLM 配置

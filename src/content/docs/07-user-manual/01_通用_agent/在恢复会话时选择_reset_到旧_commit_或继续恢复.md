@@ -1,6 +1,6 @@
 ---
 title: "在恢复会话时选择 reset 到旧 commit 或继续恢复"
-description: "在恢复会话时选择 reset 到旧 commit 或继续恢复"
+description: "Jarvis 通用 Agent：在恢复会话时选择 reset 到旧 commit 或继续恢复"
 ---
 
 # 在恢复会话时选择 reset 到旧 commit 或继续恢复

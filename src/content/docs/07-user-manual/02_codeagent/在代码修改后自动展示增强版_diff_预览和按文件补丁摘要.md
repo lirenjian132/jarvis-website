@@ -1,6 +1,6 @@
 ---
 title: "在代码修改后自动展示增强版 diff 预览和按文件补丁摘要"
-description: "在代码修改后自动展示增强版 diff 预览和按文件补丁摘要"
+description: "Jarvis CodeAgent：在代码修改后自动展示增强版 diff 预览和按文件补丁摘要"
 ---
 
 # 在代码修改后自动展示增强版 diff 预览和按文件补丁摘要

@@ -1,6 +1,6 @@
 ---
 title: "使用带前缀的规则名精确加载 project / global / central / builtin 规则"
-description: "使用带前缀的规则名精确加载 project / global / central / builtin 规则"
+description: "使用带前缀的规则名精确加载 project / global / central / builtin 规则 —— 通用 Agent 操作指南"
 ---
 
 # 使用带前缀的规则名精确加载 project / global / central / builtin 规则
