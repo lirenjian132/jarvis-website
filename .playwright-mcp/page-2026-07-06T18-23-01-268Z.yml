@@ -1,0 +1,837 @@
+- generic [active] [ref=f10e1]:
+  - link "Skip to content" [ref=f10e2] [cursor=pointer]:
+    - /url: "#_top"
+  - generic [ref=f10e3]:
+    - banner [ref=f10e4]:
+      - generic [ref=f10e5]:
+        - link "Jarvis" [ref=f10e7] [cursor=pointer]:
+          - /url: /Jarvis/
+          - generic [ref=f10e8]: Jarvis
+        - button "Search" [ref=f10e11] [cursor=pointer]:
+          - img [ref=f10e12]
+          - generic [ref=f10e14]: Search
+          - generic [ref=f10e15]:
+            - generic [ref=f10e16]: ⌘
+            - generic [ref=f10e17]: K
+        - generic [ref=f10e18]:
+          - link "GitHub" [ref=f10e20] [cursor=pointer]:
+            - /url: https://github.com/skyfireitdiy/Jarvis
+            - generic [ref=f10e21]: GitHub
+            - img [ref=f10e22]
+          - generic [ref=f10e25]:
+            - generic [ref=f10e26]: Select theme
+            - img
+            - combobox "Select theme" [ref=f10e27] [cursor=pointer]:
+              - option "Dark"
+              - option "Light"
+              - option "Auto" [selected]
+            - img
+    - navigation "Main":
+      - list [ref=f10e31]:
+        - listitem [ref=f10e32]:
+          - group [ref=f10e33]:
+            - generic "快速开始" [ref=f10e34] [cursor=pointer]:
+              - generic [ref=f10e35]: 快速开始
+              - img [ref=f10e36]
+            - list [ref=f10e38]:
+              - listitem [ref=f10e39]:
+                - link "欢迎使用 Jarvis" [ref=f10e40] [cursor=pointer]:
+                  - /url: /Jarvis/01-getting-started/
+              - listitem [ref=f10e41]:
+                - link "第一个真实任务" [ref=f10e42] [cursor=pointer]:
+                  - /url: /Jarvis/01-getting-started/first-agent/
+              - listitem [ref=f10e43]:
+                - link "安装详解" [ref=f10e44] [cursor=pointer]:
+                  - /url: /Jarvis/01-getting-started/installation/
+              - listitem [ref=f10e45]:
+                - link "5 分钟快速开始" [ref=f10e46] [cursor=pointer]:
+                  - /url: /Jarvis/01-getting-started/quick-start/
+        - listitem [ref=f10e47]:
+          - group [ref=f10e48]:
+            - generic "使用指南" [ref=f10e49] [cursor=pointer]:
+              - generic [ref=f10e50]: 使用指南
+              - img [ref=f10e51]
+            - list [ref=f10e53]:
+              - listitem [ref=f10e54]:
+                - link "CLI 命令行" [ref=f10e55] [cursor=pointer]:
+                  - /url: /Jarvis/02-user-guide/cli/
+              - listitem [ref=f10e56]:
+                - link "配置文件" [ref=f10e57] [cursor=pointer]:
+                  - /url: /Jarvis/02-user-guide/configuration/
+              - listitem [ref=f10e58]:
+                - link "VSCode 插件" [ref=f10e59] [cursor=pointer]:
+                  - /url: /Jarvis/02-user-guide/vscode/
+              - listitem [ref=f10e60]:
+                - link "Web 网关" [ref=f10e61] [cursor=pointer]:
+                  - /url: /Jarvis/02-user-guide/web-gateway/
+        - listitem [ref=f10e62]:
+          - group [ref=f10e63]:
+            - generic "实战教程" [ref=f10e64] [cursor=pointer]:
+              - generic [ref=f10e65]: 实战教程
+              - img [ref=f10e66]
+            - list [ref=f10e68]:
+              - listitem [ref=f10e69]:
+                - link "C → Rust 迁移" [ref=f10e70] [cursor=pointer]:
+                  - /url: /Jarvis/03-tutorials/c-to-rust/
+              - listitem [ref=f10e71]:
+                - link "代码审查实战" [ref=f10e72] [cursor=pointer]:
+                  - /url: /Jarvis/03-tutorials/code-review/
+              - listitem [ref=f10e73]:
+                - link "自定义工具" [ref=f10e74] [cursor=pointer]:
+                  - /url: /Jarvis/03-tutorials/custom-tools/
+              - listitem [ref=f10e75]:
+                - link "安全分析实战" [ref=f10e76] [cursor=pointer]:
+                  - /url: /Jarvis/03-tutorials/security-analysis/
+        - listitem [ref=f10e77]:
+          - group [ref=f10e78]:
+            - generic "参考手册" [ref=f10e79] [cursor=pointer]:
+              - generic [ref=f10e80]: 参考手册
+              - img [ref=f10e81]
+            - list [ref=f10e83]:
+              - listitem [ref=f10e84]:
+                - link "Python SDK API" [ref=f10e85] [cursor=pointer]:
+                  - /url: /Jarvis/04-reference/api/
+              - listitem [ref=f10e86]:
+                - link "命令清单" [ref=f10e87] [cursor=pointer]:
+                  - /url: /Jarvis/04-reference/commands/
+              - listitem [ref=f10e88]:
+                - link "配置项参考" [ref=f10e89] [cursor=pointer]:
+                  - /url: /Jarvis/04-reference/config/
+        - listitem [ref=f10e90]:
+          - group [ref=f10e91]:
+            - generic "进阶" [ref=f10e92] [cursor=pointer]:
+              - generic [ref=f10e93]: 进阶
+              - img [ref=f10e94]
+            - list [ref=f10e96]:
+              - listitem [ref=f10e97]:
+                - link "系统架构" [ref=f10e98] [cursor=pointer]:
+                  - /url: /Jarvis/05-advanced/architecture/
+              - listitem [ref=f10e99]:
+                - link "记忆分层" [ref=f10e100] [cursor=pointer]:
+                  - /url: /Jarvis/05-advanced/memory/
+              - listitem [ref=f10e101]:
+                - link "元代理与工具自举" [ref=f10e102] [cursor=pointer]:
+                  - /url: /Jarvis/05-advanced/meta-agent/
+              - listitem [ref=f10e103]:
+                - link "方法论沉淀" [ref=f10e104] [cursor=pointer]:
+                  - /url: /Jarvis/05-advanced/methodology/
+        - listitem [ref=f10e105]:
+          - group [ref=f10e106]:
+            - generic "社区" [ref=f10e107] [cursor=pointer]:
+              - generic [ref=f10e108]: 社区
+              - img [ref=f10e109]
+            - list [ref=f10e111]:
+              - listitem [ref=f10e112]:
+                - link "贡献指南" [ref=f10e113] [cursor=pointer]:
+                  - /url: /Jarvis/06-community/contributing/
+              - listitem [ref=f10e114]:
+                - link "常见问题" [ref=f10e115] [cursor=pointer]:
+                  - /url: /Jarvis/06-community/faq/
+              - listitem [ref=f10e116]:
+                - link "Roadmap" [ref=f10e117] [cursor=pointer]:
+                  - /url: /Jarvis/06-community/roadmap/
+        - listitem [ref=f10e118]:
+          - group [ref=f10e119]:
+            - generic "用户手册（完整版）" [ref=f10e120] [cursor=pointer]:
+              - generic [ref=f10e121]: 用户手册（完整版）
+              - img [ref=f10e122]
+            - list [ref=f10e124]:
+              - listitem [ref=f10e125]:
+                - link "用户手册（完整版）" [ref=f10e126] [cursor=pointer]:
+                  - /url: /Jarvis/07-user-manual/
+              - listitem [ref=f10e127]:
+                - group [ref=f10e128]:
+                  - generic "01_通用_agent" [ref=f10e129] [cursor=pointer]:
+                    - generic [ref=f10e130]: 01_通用_agent
+                    - img [ref=f10e131]
+                  - list [ref=f10e133]:
+                    - listitem [ref=f10e134]:
+                      - link "为预定义任务追加补充信息" [ref=f10e135] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/为预定义任务追加补充信息/
+                    - listitem [ref=f10e136]:
+                      - link "从项目、全局、中心仓库和内置目录加载规则" [ref=f10e137] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/从项目全局中心仓库和内置目录加载规则/
+                    - listitem [ref=f10e138]:
+                      - link "以非交互模式运行通用代理" [ref=f10e139] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/以非交互模式运行通用代理/
+                    - listitem [ref=f10e140]:
+                      - link "使用 jvsd 交互输入多行任务并派发到 tmux" [ref=f10e141] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/使用_jvsd_交互输入多行任务并派发到_tmux/
+                    - listitem [ref=f10e142]:
+                      - link "使用 jvsd 直接派发单行任务" [ref=f10e143] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/使用_jvsd_直接派发单行任务/
+                    - listitem [ref=f10e144]:
+                      - link "使用带前缀的规则名精确加载 project / global / central / builtin 规则" [ref=f10e145] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/使用带前缀的规则名精确加载_project_global_central_builtin_规则/
+                    - listitem [ref=f10e146]:
+                      - link "使用通用代理交互式执行任务" [ref=f10e147] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/使用通用代理交互式执行任务/
+                    - listitem [ref=f10e148]:
+                      - link "切换模型组" [ref=f10e149] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/切换模型组/
+                    - listitem [ref=f10e150]:
+                      - link "启动时加载并选择预定义任务" [ref=f10e151] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/启动时加载并选择预定义任务/
+                    - listitem [ref=f10e152]:
+                      - link "在上下文过长或轮次过多时自动压缩历史、生成摘要并清理上下文" [ref=f10e153] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在上下文过长或轮次过多时自动压缩历史生成摘要并清理上下文/
+                    - listitem [ref=f10e154]:
+                      - link "在中断后决定是否继续执行即将发生的工具调用" [ref=f10e155] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在中断后决定是否继续执行即将发生的工具调用/
+                    - listitem [ref=f10e156]:
+                      - link "在任务完成后自动触发任务分析" [ref=f10e157] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在任务完成后自动触发任务分析/
+                    - listitem [ref=f10e158]:
+                      - link "在任务结束时让系统自动判断是否保存长期记忆" [ref=f10e159] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在任务结束时让系统自动判断是否保存长期记忆/
+                    - listitem [ref=f10e160]:
+                      - link "在启用方法论时把历史经验自动追加到当前任务上下文" [ref=f10e161] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在启用方法论时把历史经验自动追加到当前任务上下文/
+                    - listitem [ref=f10e162]:
+                      - link "在对话中固定长期有效的补充要求" [ref=f10e163] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在对话中固定长期有效的补充要求/
+                    - listitem [ref=f10e164]:
+                      - 'link "在对话中直接执行以 `!` 开头的 Shell 脚本并决定是否回传结果" [ref=f10e165] [cursor=pointer]':
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在对话中直接执行以__开头的_shell_脚本并决定是否回传结果/
+                    - listitem [ref=f10e166]:
+                      - link "在工具调用前查看将执行的工具和参数摘要" [ref=f10e167] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在工具调用前查看将执行的工具和参数摘要/
+                    - listitem [ref=f10e168]:
+                      - link "在开启强制记忆时在清理历史或任务完成前自动触发记忆保存" [ref=f10e169] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在开启强制记忆时在清理历史或任务完成前自动触发记忆保存/
+                    - listitem [ref=f10e170]:
+                      - link "在开启确认后手动决定是否执行工具调用" [ref=f10e171] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在开启确认后手动决定是否执行工具调用/
+                    - listitem [ref=f10e172]:
+                      - link "在恢复会话前检查 Git commit 是否一致" [ref=f10e173] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在恢复会话前检查_git_commit_是否一致/
+                    - listitem [ref=f10e174]:
+                      - link "在恢复会话前检查历史消息是否超出当前模型 token 限制" [ref=f10e175] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在恢复会话前检查历史消息是否超出当前模型_token_限制/
+                    - listitem [ref=f10e176]:
+                      - link "在恢复会话时选择 reset 到旧 commit 或继续恢复" [ref=f10e177] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在恢复会话时选择_reset_到旧_commit_或继续恢复/
+                    - listitem [ref=f10e178]:
+                      - link "在摘要后保留原始任务目标、固定内容和最近记忆" [ref=f10e179] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在摘要后保留原始任务目标固定内容和最近记忆/
+                    - listitem [ref=f10e180]:
+                      - link "在输入中引用文件并自动附加文件符号信息" [ref=f10e181] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在输入中引用文件并自动附加文件符号信息/
+                    - listitem [ref=f10e182]:
+                      - link "在运行中中断模型输出并输入人工干预信息" [ref=f10e183] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在运行中中断模型输出并输入人工干预信息/
+                    - listitem [ref=f10e184]:
+                      - link "在首次运行时自动加载历史类似问题的方法论" [ref=f10e185] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/在首次运行时自动加载历史类似问题的方法论/
+                    - listitem [ref=f10e186]:
+                      - link "恢复历史会话" [ref=f10e187] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/恢复历史会话/
+                    - listitem [ref=f10e188]:
+                      - link "手动直接执行任务分析" [ref=f10e189] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/手动直接执行任务分析/
+                    - listitem [ref=f10e190]:
+                      - link "指定自定义配置文件" [ref=f10e191] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/指定自定义配置文件/
+                    - listitem [ref=f10e192]:
+                      - link "按会话名称保存并自动清理旧会话" [ref=f10e193] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/按会话名称保存并自动清理旧会话/
+                    - listitem [ref=f10e194]:
+                      - link "查看规则文件路径、内容预览以及激活状态" [ref=f10e195] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/查看规则文件路径内容预览以及激活状态/
+                    - listitem [ref=f10e196]:
+                      - link "激活和停用规则" [ref=f10e197] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/激活和停用规则/
+                    - listitem [ref=f10e198]:
+                      - link "直接执行命令行传入的任务" [ref=f10e199] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/直接执行命令行传入的任务/
+                    - listitem [ref=f10e200]:
+                      - 'link "自动保存会话到项目下的 `.jarvis/sessions` 目录" [ref=f10e201] [cursor=pointer]':
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/自动保存会话到项目下的_jarvis_sessions_目录/
+                    - listitem [ref=f10e202]:
+                      - link "自动加载当前激活的规则内容" [ref=f10e203] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/自动加载当前激活的规则内容/
+                    - listitem [ref=f10e204]:
+                      - link "通过内置标记执行总结、清空历史、重载配置、查看工具说明和规则状态" [ref=f10e205] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/通过内置标记执行总结清空历史重载配置查看工具说明和规则状态/
+                    - listitem [ref=f10e206]:
+                      - link "通过统一的用户交互封装切换多行输入与确认实现" [ref=f10e207] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/01_通用_agent/通过统一的用户交互封装切换多行输入与确认实现/
+              - listitem [ref=f10e208]:
+                - group [ref=f10e209]:
+                  - generic "02_codeagent" [ref=f10e210] [cursor=pointer]:
+                    - generic [ref=f10e211]: 02_codeagent
+                    - img [ref=f10e212]
+                  - list [ref=f10e214]:
+                    - listitem [ref=f10e215]:
+                      - link "为代码代理临时切换模型组或工具组" [ref=f10e216] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/为代码代理临时切换模型组或工具组/
+                    - listitem [ref=f10e217]:
+                      - link "为代码代理追加工具" [ref=f10e218] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/为代码代理追加工具/
+                    - listitem [ref=f10e219]:
+                      - link "使用 jcad 交互输入多行代码任务并派发到 tmux" [ref=f10e220] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/使用_jcad_交互输入多行代码任务并派发到_tmux/
+                    - listitem [ref=f10e221]:
+                      - link "使用 jcad 直接派发代码任务" [ref=f10e222] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/使用_jcad_直接派发代码任务/
+                    - listitem [ref=f10e223]:
+                      - link "使用代码代理执行代码分析、修改或生成任务" [ref=f10e224] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/使用代码代理交互式执行任务/
+                    - listitem [ref=f10e225]:
+                      - link "使用极速模式快速执行任务" [ref=f10e226] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/使用极速模式快速执行任务/
+                    - listitem [ref=f10e227]:
+                      - link "关闭代码代理自动代码审查" [ref=f10e228] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/关闭代码代理自动代码审查/
+                    - listitem [ref=f10e229]:
+                      - link "启用代码代理的系统提示词自动优化" [ref=f10e230] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/启用代码代理的系统提示词自动优化/
+                    - listitem [ref=f10e231]:
+                      - link "在 Windows 上为代码仓库创建最小化 .gitattributes" [ref=f10e232] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在_windows_上为代码仓库创建最小化_gitattributes/
+                    - listitem [ref=f10e233]:
+                      - link "在 worktree 中共享运行时 .jarvis 数据但隔离规则文件" [ref=f10e234] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在_worktree_中共享运行时_jarvis_数据但隔离规则文件/
+                    - listitem [ref=f10e235]:
+                      - link "在代码修改后自动展示增强版 diff 预览和按文件补丁摘要" [ref=f10e236] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在代码修改后自动展示增强版_diff_预览和按文件补丁摘要/
+                    - listitem [ref=f10e237]:
+                      - link "在代码修改后自动执行构建验证" [ref=f10e238] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在代码修改后自动执行构建验证/
+                    - listitem [ref=f10e239]:
+                      - link "在代码修改后自动执行格式化或变更后处理" [ref=f10e240] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在代码修改后自动执行格式化或变更后处理/
+                    - listitem [ref=f10e241]:
+                      - link "在代码修改后自动执行检查点提交" [ref=f10e242] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在代码修改后自动执行检查点提交/
+                    - listitem [ref=f10e243]:
+                      - link "在代码修改后自动执行静态检查并查看自动修复建议" [ref=f10e244] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在代码修改后自动执行静态检查并查看自动修复建议/
+                    - listitem [ref=f10e245]:
+                      - link "在代码修改后自动更新代码上下文并生成影响范围分析报告" [ref=f10e246] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在代码修改后自动更新代码上下文并生成影响范围分析报告/
+                    - listitem [ref=f10e247]:
+                      - link "在代码审查时自动截断过大的 diff 以适配上下文窗口" [ref=f10e248] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在代码审查时自动截断过大的_diff_以适配上下文窗口/
+                    - listitem [ref=f10e249]:
+                      - link "在代码审查结果格式错误时自动修复 JSON 格式" [ref=f10e250] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在代码审查结果格式错误时自动修复_json_格式/
+                    - listitem [ref=f10e251]:
+                      - link "在启用 worktree 时为无提交仓库自动创建初始提交" [ref=f10e252] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在启用_worktree_时为无提交仓库自动创建初始提交/
+                    - listitem [ref=f10e253]:
+                      - link "在启用 worktree 时自动为主仓库未提交改动创建提交" [ref=f10e254] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在启用_worktree_时自动为主仓库未提交改动创建提交/
+                    - listitem [ref=f10e255]:
+                      - link "在启用 worktree 时自动创建独立分支和工作目录" [ref=f10e256] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在启用_worktree_时自动创建独立分支和工作目录/
+                    - listitem [ref=f10e257]:
+                      - link "在拒绝提交记录后重置到初始提交" [ref=f10e258] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在拒绝提交记录后重置到初始提交/
+                    - listitem [ref=f10e259]:
+                      - link "在接受提交记录后自动重放并生成规范提交信息" [ref=f10e260] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在接受提交记录后自动重放并生成规范提交信息/
+                    - listitem [ref=f10e261]:
+                      - link "在提交前确认是否接受自动生成的提交记录" [ref=f10e262] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在提交前确认是否接受自动生成的提交记录/
+                    - listitem [ref=f10e263]:
+                      - link "在无限模式下持续进行代码审查" [ref=f10e264] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在无限模式下持续进行代码审查/
+                    - listitem [ref=f10e265]:
+                      - link "在构建失败时把错误信息转成后续修复提示" [ref=f10e266] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在构建失败时把错误信息转成后续修复提示/
+                    - listitem [ref=f10e267]:
+                      - link "在构建失败时选择禁用构建验证并改做基础静态检查" [ref=f10e268] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在构建失败时选择禁用构建验证并改做基础静态检查/
+                    - listitem [ref=f10e269]:
+                      - link "在检测到大量代码删除时自动判断风险并在必要时撤销修改" [ref=f10e270] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在检测到大量代码删除时自动判断风险并在必要时撤销修改/
+                    - listitem [ref=f10e271]:
+                      - link "在每轮代码审查前手动决定是否继续审查" [ref=f10e272] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在每轮代码审查前手动决定是否继续审查/
+                    - listitem [ref=f10e273]:
+                      - link "在高风险编辑时自动追加风险提示" [ref=f10e274] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/在高风险编辑时自动追加风险提示/
+                    - listitem [ref=f10e275]:
+                      - link "恢复代码代理会话" [ref=f10e276] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/恢复代码代理会话/
+                    - listitem [ref=f10e277]:
+                      - link "执行多轮代码审查与修复循环" [ref=f10e278] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/执行多轮代码审查与修复循环/
+                    - listitem [ref=f10e279]:
+                      - link "把代码代理任务派发到 tmux 窗口" [ref=f10e280] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/把代码代理任务派发到_tmux_窗口/
+                    - listitem [ref=f10e281]:
+                      - link "根据用户需求自动推荐相关代码上下文" [ref=f10e282] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/根据用户需求自动推荐相关代码上下文/
+                    - listitem [ref=f10e283]:
+                      - link "自动更新 .gitignore 以补充默认忽略规则" [ref=f10e284] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/自动更新_gitignore_以补充默认忽略规则/
+                    - listitem [ref=f10e285]:
+                      - link "自动调整 Git 换行符配置以减少无意义 diff" [ref=f10e286] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/自动调整_git_换行符配置以减少无意义_diff/
+                    - listitem [ref=f10e287]:
+                      - link "让代码代理从任务文件读取任务" [ref=f10e288] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/让代码代理从任务文件读取任务/
+                    - listitem [ref=f10e289]:
+                      - link "让代码代理在 Git Worktree 中执行任务" [ref=f10e290] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/让代码代理在_git_worktree_中执行任务/
+                    - listitem [ref=f10e291]:
+                      - link "设置代码代理审查最大迭代次数" [ref=f10e292] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/设置代码代理审查最大迭代次数/
+                    - listitem [ref=f10e293]:
+                      - link "通过代码代理启用 Web Gateway 服务" [ref=f10e294] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/通过代码代理启用_web_gateway_服务/
+                    - listitem [ref=f10e295]:
+                      - link "通过全局或项目级 after_change_tools 配置自定义修改后处理命令" [ref=f10e296] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/02_codeagent/通过全局或项目级_after_change_tools_配置自定义修改后处理命令/
+              - listitem [ref=f10e297]:
+                - group [ref=f10e298]:
+                  - generic "03_平台与配置" [ref=f10e299] [cursor=pointer]:
+                    - generic [ref=f10e300]: 03_平台与配置
+                    - img [ref=f10e301]
+                  - list [ref=f10e303]:
+                    - listitem [ref=f10e304]:
+                      - link "功能索引与映射说明" [ref=f10e305] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/00_功能索引与映射说明/
+                    - listitem [ref=f10e306]:
+                      - link "启动 OpenAI 兼容 API 服务" [ref=f10e307] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/启动_openai_兼容_api_服务/
+                    - listitem [ref=f10e308]:
+                      - link "启动 Web 配置界面编辑配置" [ref=f10e309] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/启动_web_配置界面编辑配置/
+                    - listitem [ref=f10e310]:
+                      - link "启用任务完成后的自动方法论提取" [ref=f10e311] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/启用任务完成后的自动方法论提取/
+                    - listitem [ref=f10e312]:
+                      - link "启用或禁用代码修改后的构建验证" [ref=f10e313] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/启用或禁用代码修改后的构建验证/
+                    - listitem [ref=f10e314]:
+                      - link "启用或禁用代码变更影响分析" [ref=f10e315] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/启用或禁用代码变更影响分析/
+                    - listitem [ref=f10e316]:
+                      - link "启用执行工具前确认" [ref=f10e317] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/启用执行工具前确认/
+                    - listitem [ref=f10e318]:
+                      - link "启用智能增强能力" [ref=f10e319] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/启用智能增强能力/
+                    - listitem [ref=f10e320]:
+                      - link "启用自动记忆整理" [ref=f10e321] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/启用自动记忆整理/
+                    - listitem [ref=f10e322]:
+                      - link "基于当前需求自动筛选相关方法论" [ref=f10e323] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/基于当前需求自动筛选相关方法论/
+                    - listitem [ref=f10e324]:
+                      - link "开启 CodeAgent 自动恢复历史会话" [ref=f10e325] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/开启_codeagent_自动恢复历史会话/
+                    - listitem [ref=f10e326]:
+                      - link "开启会话历史保存" [ref=f10e327] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/开启会话历史保存/
+                    - listitem [ref=f10e328]:
+                      - link "快速配置 OpenAI 或 Claude 平台" [ref=f10e329] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/快速配置_openai_或_claude_平台/
+                    - listitem [ref=f10e330]:
+                      - link "扩展可用平台实现并让系统自动发现" [ref=f10e331] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/扩展可用平台实现并让系统自动发现/
+                    - listitem [ref=f10e332]:
+                      - link "按角色配置开始对话" [ref=f10e333] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/按角色配置开始对话/
+                    - listitem [ref=f10e334]:
+                      - link "控制 diff 是否显示行号" [ref=f10e335] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/控制_diff_是否显示行号/
+                    - listitem [ref=f10e336]:
+                      - link "查看启动时可用资源统计" [ref=f10e337] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/查看启动时可用资源统计/
+                    - listitem [ref=f10e338]:
+                      - link "查看当前平台与模型信息" [ref=f10e339] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/查看当前平台与模型信息/
+                    - listitem [ref=f10e340]:
+                      - link "直接与当前模型对话" [ref=f10e341] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/直接与当前模型对话/
+                    - listitem [ref=f10e342]:
+                      - link "管理 LLM 配置" [ref=f10e343] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/管理_llm_配置/
+                    - listitem [ref=f10e344]:
+                      - link "管理模型组并设置当前默认组" [ref=f10e345] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/管理模型组并设置当前默认组/
+                    - listitem [ref=f10e346]:
+                      - link "自定义 Git 提交信息生成模板" [ref=f10e347] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/自定义_git_提交信息生成模板/
+                    - listitem [ref=f10e348]:
+                      - link "调整代码 diff 的展示模式" [ref=f10e349] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/调整代码_diff_的展示模式/
+                    - listitem [ref=f10e350]:
+                      - link "调整大文件 diff 的展示阈值" [ref=f10e351] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/调整大文件_diff_的展示阈值/
+                    - listitem [ref=f10e352]:
+                      - link "调整构建验证超时时间" [ref=f10e353] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/调整构建验证超时时间/
+                    - listitem [ref=f10e354]:
+                      - link "跳过启动时的预定义任务选择" [ref=f10e355] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/跳过启动时的预定义任务选择/
+                    - listitem [ref=f10e356]:
+                      - link "通过 MCP 配置接入外部工具" [ref=f10e357] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/通过_mcp_配置接入外部工具/
+                    - listitem [ref=f10e358]:
+                      - link "通过工具白名单和黑名单限制可用工具" [ref=f10e359] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/通过工具白名单和黑名单限制可用工具/
+                    - listitem [ref=f10e360]:
+                      - link "配置中心工具仓库" [ref=f10e361] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置中心工具仓库/
+                    - listitem [ref=f10e362]:
+                      - link "配置中心方法论仓库" [ref=f10e363] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置中心方法论仓库/
+                    - listitem [ref=f10e364]:
+                      - link "配置中心规则仓库" [ref=f10e365] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置中心规则仓库/
+                    - listitem [ref=f10e366]:
+                      - link "配置多行输入的提交快捷键" [ref=f10e367] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置多行输入的提交快捷键/
+                    - listitem [ref=f10e368]:
+                      - link "配置工具调用后的自定义回调目录" [ref=f10e369] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置工具调用后的自定义回调目录/
+                    - listitem [ref=f10e370]:
+                      - link "配置网关认证密码与未设置密码时的访问策略" [ref=f10e371] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置网关认证密码与未设置密码时的访问策略/
+                    - listitem [ref=f10e372]:
+                      - link "配置自定义输入标签与文本替换规则" [ref=f10e373] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置自定义输入标签与文本替换规则/
+                    - listitem [ref=f10e374]:
+                      - link "配置额外的 Agent 定义目录" [ref=f10e375] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置额外的_agent_定义目录/
+                    - listitem [ref=f10e376]:
+                      - link "配置额外的工具加载目录" [ref=f10e377] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置额外的工具加载目录/
+                    - listitem [ref=f10e378]:
+                      - link "配置额外的方法论加载目录" [ref=f10e379] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置额外的方法论加载目录/
+                    - listitem [ref=f10e380]:
+                      - link "配置额外的规则加载目录" [ref=f10e381] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置额外的规则加载目录/
+                    - listitem [ref=f10e382]:
+                      - link "配置额外的角色目录" [ref=f10e383] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置额外的角色目录/
+                    - listitem [ref=f10e384]:
+                      - link "配置默认自动加载的规则" [ref=f10e385] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/03_平台与配置/配置默认自动加载的规则/
+              - listitem [ref=f10e386]:
+                - group [ref=f10e387]:
+                  - generic "04_web_界面与网关" [ref=f10e388] [cursor=pointer]:
+                    - generic [ref=f10e389]: 04_web_界面与网关
+                    - img [ref=f10e390]
+                  - list [ref=f10e392]:
+                    - listitem [ref=f10e393]:
+                      - link "Web 界面与网关功能索引" [ref=f10e394] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/00_功能索引与映射说明/
+                    - listitem [ref=f10e395]:
+                      - link "Node 模式部署与联调手册" [ref=f10e396] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/node_模式部署与联调手册/
+                    - listitem [ref=f10e397]:
+                      - link "使用 Web 界面的文件树与在线编辑器" [ref=f10e398] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/使用_web_界面的文件树与在线编辑器/
+                    - listitem [ref=f10e399]:
+                      - link "使用密码登录 Web Gateway" [ref=f10e400] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/使用密码登录_web_gateway/
+                    - listitem [ref=f10e401]:
+                      - link "使用独立终端面板" [ref=f10e402] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/使用独立终端面板/
+                    - listitem [ref=f10e403]:
+                      - link "使用补全面板插入常用内容" [ref=f10e404] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/使用补全面板插入常用内容/
+                    - listitem [ref=f10e405]:
+                      - link "分布式网关部署方法" [ref=f10e406] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/分布式网关部署方法/
+                    - listitem [ref=f10e407]:
+                      - link "创建通用 Agent 或代码 Agent" [ref=f10e408] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/创建通用_agent_或代码_agent/
+                    - listitem [ref=f10e409]:
+                      - link "启动 Web Gateway 服务" [ref=f10e410] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/启动_web_gateway_服务/
+                    - listitem [ref=f10e411]:
+                      - link "在 Agent 运行中发起人工介入" [ref=f10e412] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/在_agent_运行中发起人工介入/
+                    - listitem [ref=f10e413]:
+                      - link "在 Web 界面中查看 Agent 所属节点" [ref=f10e414] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/在_web_界面中查看_agent_所属节点/
+                    - listitem [ref=f10e415]:
+                      - link "在 Web 界面中输入内容并响应确认" [ref=f10e416] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/在_web_界面中输入内容并响应确认/
+                    - listitem [ref=f10e417]:
+                      - link "在浏览器中连接 Jarvis Gateway" [ref=f10e418] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/在浏览器中连接_jarvis_gateway/
+                    - listitem [ref=f10e419]:
+                      - link "在消息中查看执行终端输出" [ref=f10e420] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/在消息中查看执行终端输出/
+                    - listitem [ref=f10e421]:
+                      - link "复制重命名和删除 Agent" [ref=f10e422] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/复制重命名和删除_agent/
+                    - listitem [ref=f10e423]:
+                      - link "恢复 Agent 会话" [ref=f10e424] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/恢复_agent_会话/
+                    - listitem [ref=f10e425]:
+                      - link "打开设置并管理连接与历史记录" [ref=f10e426] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/打开设置并管理连接与历史记录/
+                    - listitem [ref=f10e427]:
+                      - link "查看 Agent 的运行状态" [ref=f10e428] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/查看_agent_的运行状态/
+                    - listitem [ref=f10e429]:
+                      - link "查看并切换 Web 界面中的 Agent" [ref=f10e430] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/查看并切换_web_界面中的_agent/
+                    - listitem [ref=f10e431]:
+                      - link "管理历史记录与重新连接" [ref=f10e432] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/管理历史记录与重新连接/
+                    - listitem [ref=f10e433]:
+                      - link "管理输入缓冲区和历史输入" [ref=f10e434] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/管理输入缓冲区和历史输入/
+                    - listitem [ref=f10e435]:
+                      - link "调整侧边栏和浮动窗口布局" [ref=f10e436] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/调整侧边栏和浮动窗口布局/
+                    - listitem [ref=f10e437]:
+                      - link "配置连接锁定模式" [ref=f10e438] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/04_web_界面与网关/配置连接锁定模式/
+              - listitem [ref=f10e439]:
+                - group [ref=f10e440]:
+                  - generic "05_工具与效率" [ref=f10e441] [cursor=pointer]:
+                    - generic [ref=f10e442]: 05_工具与效率
+                    - img [ref=f10e443]
+                  - list [ref=f10e445]:
+                    - listitem [ref=f10e446]:
+                      - link "工具与效率功能索引" [ref=f10e447] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/00_功能索引与映射说明/
+                    - listitem [ref=f10e448]:
+                      - link "为 bash 安装智能 Shell 命令未找到处理器" [ref=f10e449] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/为_bash_安装智能_shell_命令未找到处理器/
+                    - listitem [ref=f10e450]:
+                      - link "为 fish 安装智能 Shell 命令未找到处理器" [ref=f10e451] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/为_fish_安装智能_shell_命令未找到处理器/
+                    - listitem [ref=f10e452]:
+                      - link "为 Git 提交信息添加前缀" [ref=f10e453] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/为_git_提交信息添加前缀/
+                    - listitem [ref=f10e454]:
+                      - link "为 Git 提交信息添加后缀" [ref=f10e455] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/为_git_提交信息添加后缀/
+                    - listitem [ref=f10e456]:
+                      - link "为 zsh 安装智能 Shell 命令未找到处理器" [ref=f10e457] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/为_zsh_安装智能_shell_命令未找到处理器/
+                    - listitem [ref=f10e458]:
+                      - link "从 JSON 文件导入记忆" [ref=f10e459] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/从_json_文件导入记忆/
+                    - listitem [ref=f10e460]:
+                      - link "从 URL 内容提取方法论" [ref=f10e461] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/从_url_内容提取方法论/
+                    - listitem [ref=f10e462]:
+                      - link "从文本文件提取方法论" [ref=f10e463] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/从文本文件提取方法论/
+                    - listitem [ref=f10e464]:
+                      - link "列出全部方法论" [ref=f10e465] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/列出全部方法论/
+                    - listitem [ref=f10e466]:
+                      - link "列出所有可用工具" [ref=f10e467] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/列出所有可用工具/
+                    - listitem [ref=f10e468]:
+                      - link "卸载智能 Shell 命令未找到处理器" [ref=f10e469] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/卸载智能_shell_命令未找到处理器/
+                    - listitem [ref=f10e470]:
+                      - link "导入方法论文件" [ref=f10e471] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/导入方法论文件/
+                    - listitem [ref=f10e472]:
+                      - link "导出方法论到 JSON 文件" [ref=f10e473] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/导出方法论到_json_文件/
+                    - listitem [ref=f10e474]:
+                      - link "导出记忆到 JSON 文件" [ref=f10e475] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/导出记忆到_json_文件/
+                    - listitem [ref=f10e476]:
+                      - link "整理并合并长期记忆" [ref=f10e477] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/整理并合并长期记忆/
+                    - listitem [ref=f10e478]:
+                      - link "查看全部可用规则索引" [ref=f10e479] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/查看全部可用规则索引/
+                    - listitem [ref=f10e480]:
+                      - link "查看单个工具详情" [ref=f10e481] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/查看单个工具详情/
+                    - listitem [ref=f10e482]:
+                      - link "用自然语言生成 Shell 命令" [ref=f10e483] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/用自然语言生成_shell_命令/
+                    - listitem [ref=f10e484]:
+                      - link "自动生成 Git 提交信息" [ref=f10e485] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/自动生成_git_提交信息/
+                    - listitem [ref=f10e486]:
+                      - link "通过命令行直接调用指定工具" [ref=f10e487] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/05_工具与效率/通过命令行直接调用指定工具/
+              - listitem [ref=f10e488]:
+                - group [ref=f10e489]:
+                  - generic "06_专项能力" [ref=f10e490] [cursor=pointer]:
+                    - generic [ref=f10e491]: 06_专项能力
+                    - img [ref=f10e492]
+                  - list [ref=f10e494]:
+                    - listitem [ref=f10e495]:
+                      - link "从代码提取设计方案" [ref=f10e496] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/从代码提取设计方案/
+                    - listitem [ref=f10e497]:
+                      - link "代码漏洞分析并生成报告" [ref=f10e498] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/代码漏洞分析并生成报告/
+                    - listitem [ref=f10e499]:
+                      - link "分析外部安全问题 JSON" [ref=f10e500] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/分析外部安全问题_json/
+                    - listitem [ref=f10e501]:
+                      - link "切换不同对话风格" [ref=f10e502] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/切换不同对话风格/
+                    - listitem [ref=f10e503]:
+                      - link "执行安全扫描" [ref=f10e504] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/执行安全扫描/
+                    - listitem [ref=f10e505]:
+                      - link "执行迁移流水线" [ref=f10e506] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/执行迁移流水线/
+                    - listitem [ref=f10e507]:
+                      - link "查询已知漏洞与 CVE" [ref=f10e508] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/查询已知漏洞与_cve/
+                    - listitem [ref=f10e509]:
+                      - link "渲染架构图 PNG" [ref=f10e510] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/渲染架构图_png/
+                    - listitem [ref=f10e511]:
+                      - link "生成 Graphviz 架构图" [ref=f10e512] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/生成_graphviz_架构图/
+                    - listitem [ref=f10e513]:
+                      - link "生成并保存脚本" [ref=f10e514] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/生成并保存脚本/
+                    - listitem [ref=f10e515]:
+                      - link "生成项目级反向工程文档" [ref=f10e516] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/生成项目级反向工程文档/
+                    - listitem [ref=f10e517]:
+                      - link "研究官方文档并生成部署步骤" [ref=f10e518] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/研究官方文档并生成部署步骤/
+                    - listitem [ref=f10e519]:
+                      - link "脚本使用说明与测试方法" [ref=f10e520] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/脚本使用说明与测试方法/
+                    - listitem [ref=f10e521]:
+                      - link "通过 commit 检查重构一致性" [ref=f10e522] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/通过_commit_检查重构一致性/
+                    - listitem [ref=f10e523]:
+                      - link "部署前环境与依赖检查" [ref=f10e524] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/部署前环境与依赖检查/
+                    - listitem [ref=f10e525]:
+                      - link "配置安全扫描" [ref=f10e526] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/配置安全扫描/
+                    - listitem [ref=f10e527]:
+                      - link "配置迁移设置" [ref=f10e528] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/配置迁移设置/
+                    - listitem [ref=f10e529]:
+                      - link "重置并重跑迁移流水线" [ref=f10e530] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/重置并重跑迁移流水线/
+                    - listitem [ref=f10e531]:
+                      - link "验证功能对齐" [ref=f10e532] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/验证功能对齐/
+                    - listitem [ref=f10e533]:
+                      - link "验证重构逻辑一致性" [ref=f10e534] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/06_专项能力/验证重构逻辑一致性/
+              - listitem [ref=f10e535]:
+                - group [ref=f10e536]:
+                  - generic "07_VSCode_插件" [ref=f10e537] [cursor=pointer]:
+                    - generic [ref=f10e538]: 07_VSCode_插件
+                    - img [ref=f10e539]
+                  - list [ref=f10e541]:
+                    - listitem [ref=f10e542]:
+                      - link "VSCode 插件功能索引" [ref=f10e543] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/07_vscode_插件/00_功能索引与映射说明/
+                    - listitem [ref=f10e544]:
+                      - link "在 VSCode 插件中创建 Agent 并选择目标节点" [ref=f10e545] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/07_vscode_插件/在_vscode_插件中创建_agent_并选择目标节点/
+                    - listitem [ref=f10e546]:
+                      - link "在 VSCode 插件中复制 Agent 并保留节点归属" [ref=f10e547] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/07_vscode_插件/在_vscode_插件中复制_agent_并保留节点归属/
+                    - listitem [ref=f10e548]:
+                      - link "在 VSCode 插件中查看 Agent 列表与节点归属" [ref=f10e549] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/07_vscode_插件/在_vscode_插件中查看_agent_列表与节点归属/
+                    - listitem [ref=f10e550]:
+                      - link "在 VSCode 插件中连接 Jarvis Gateway" [ref=f10e551] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/07_vscode_插件/在_vscode_插件中连接_jarvis_gateway/
+              - listitem [ref=f10e552]:
+                - group [ref=f10e553]:
+                  - generic "08_TUI 终端界面" [ref=f10e554] [cursor=pointer]:
+                    - generic [ref=f10e555]: 08_TUI 终端界面
+                    - img [ref=f10e556]
+                  - list [ref=f10e558]:
+                    - listitem [ref=f10e559]:
+                      - link "Jarvis TUI 快速开始" [ref=f10e560] [cursor=pointer]:
+                        - /url: /Jarvis/07-user-manual/08_tui-终端界面/tui-快速开始/
+    - generic [ref=f10e562]:
+      - complementary [ref=f10e563]:
+        - navigation "On this page" [ref=f10e568]:
+          - heading "On this page" [level=2] [ref=f10e569]
+          - list [ref=f10e570]:
+            - listitem [ref=f10e571]:
+              - link "Overview" [ref=f10e572] [cursor=pointer]:
+                - /url: "#_top"
+            - listitem [ref=f10e573]:
+              - link "适合谁使用？" [ref=f10e574] [cursor=pointer]:
+                - /url: "#适合谁使用"
+            - listitem [ref=f10e575]:
+              - link "30 秒上手" [ref=f10e576] [cursor=pointer]:
+                - /url: "#30-秒上手"
+            - listitem [ref=f10e577]:
+              - link "下一步" [ref=f10e578] [cursor=pointer]:
+                - /url: "#下一步"
+      - main [ref=f10e580]:
+        - heading "欢迎使用 Jarvis" [level=1] [ref=f10e583]
+        - generic [ref=f10e585]:
+          - generic [ref=f10e586]:
+            - paragraph [ref=f10e587]: 欢迎来到 Jarvis 文档！🚀
+            - paragraph [ref=f10e588]: Jarvis 是一个面向开发者的 AI 助手平台，不只是对话工具，还能真正进入工作流：读代码、改代码、执行工具、管理上下文、复用经验，并在关键节点保持可控。
+            - heading "适合谁使用？" [level=2] [ref=f10e589]
+            - list [ref=f10e590]:
+              - listitem [ref=f10e591]: 想把 AI 引入日常开发流程的个人开发者
+              - listitem [ref=f10e592]: 想统一代码修改、审查、验证流程的工程团队
+              - listitem [ref=f10e593]: 需要做安全分析、自动化处理、C→Rust 迁移的专项场景用户
+              - listitem [ref=f10e594]: 希望保留本地可控性、避免被单一平台深度绑定的用户
+            - heading "30 秒上手" [level=2] [ref=f10e595]
+            - figure "Terminal window" [ref=f10e597]:
+              - generic [ref=f10e600]: Terminal window
+              - code [ref=f10e602]:
+                - generic [ref=f10e604]: "# 一键安装（Linux / macOS）"
+                - generic [ref=f10e606]: bash -c "$(curl -fsSL https://raw.githubusercontent.com/skyfireitdiy/Jarvis/main/scripts/install.sh)"
+                - generic [ref=f10e610]: "# 安装后启动通用 Agent"
+                - generic [ref=f10e612]: jvs
+                - generic [ref=f10e616]: "# 按提示配置 API Key，开始与 AI 协作开发"
+              - button "Copy to clipboard" [ref=f10e618] [cursor=pointer]
+            - heading "下一步" [level=2] [ref=f10e620]
+            - list [ref=f10e621]:
+              - listitem [ref=f10e622]:
+                - link "安装详解" [ref=f10e623] [cursor=pointer]:
+                  - /url: /install/
+                - text: —— Linux / macOS / Windows / Docker 详细说明
+              - listitem [ref=f10e624]:
+                - link "5 分钟快速开始" [ref=f10e625] [cursor=pointer]:
+                  - /url: /01-getting-started/quick-start/
+                - text: —— 跑通第一个 Agent
+              - listitem [ref=f10e626]:
+                - link "第一个真实任务" [ref=f10e627] [cursor=pointer]:
+                  - /url: /01-getting-started/first-agent/
+                - text: —— 让 Agent 分析你的项目
+          - generic [ref=f10e628]:
+            - generic [ref=f10e629]:
+              - link "Edit page" [ref=f10e630] [cursor=pointer]:
+                - /url: https://github.com/skyfireitdiy/Jarvis/edit/main/src/content/docs/src/content/docs/01-getting-started/index.md
+                - img [ref=f10e631]
+                - text: Edit page
+              - paragraph [ref=f10e633]:
+                - text: "Last updated:"
+                - time [ref=f10e634]: Jul 6, 2026
+            - link "Next 第一个真实任务" [ref=f10e636] [cursor=pointer]:
+              - /url: /Jarvis/01-getting-started/first-agent/
+              - img [ref=f10e637]
+              - generic [ref=f10e639]:
+                - text: Next
+                - text: 第一个真实任务
+  - generic [ref=f10e642]:
+    - button "Menu" [ref=f10e643]:
+      - img [ref=f10e645]
+      - generic: Menu
+    - button "Inspect" [ref=f10e649]:
+      - img [ref=f10e651]
+      - generic: Inspect
+    - button "Audit" [ref=f10e653]:
+      - img [ref=f10e655]
+      - generic: Audit
+    - button "Settings" [ref=f10e658]:
+      - img [ref=f10e660]
+      - generic: Settings

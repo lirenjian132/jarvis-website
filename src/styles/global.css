@@ -1,12 +1,14 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
-/* Starlight 主题色覆盖 */
-:root {
+/* Starlight 主题色覆盖（强制深色模式） */
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
   --sl-color-accent-low:    #1e1b4b;
   --sl-color-accent:        var(--brand-500);
   --sl-color-accent-high:   var(--brand-300);
-  --sl-color-white:         #ffffff;
+  --sl-color-white:         #f0f0f5;
   --sl-color-gray-1:        #f0f0f5;
   --sl-color-gray-2:        #c5c5d0;
   --sl-color-gray-3:        #8888a0;
@@ -14,6 +16,26 @@
   --sl-color-gray-5:        #2a2a3a;
   --sl-color-gray-6:        #1a1a25;
   --sl-color-black:         #0a0a0f;
+  --sl-color-text:          #f0f0f5;
+  --sl-color-text-accent:   var(--brand-300);
+  --sl-color-bg:            var(--bg-base);
+  --sl-color-bg-nav:        rgba(10, 10, 15, 0.8);
+  --sl-color-bg-sidebar:    var(--bg-elev-1);
+  --sl-color-bg-inline-code:#1a1a25;
+  --sl-color-bg-blockquote: var(--bg-elev-1);
+  color-scheme: dark;
+}
+
+/* 标题高对比度 */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4,
+.sl-markdown-content h5,
+.sl-markdown-content h6 {
+  color: var(--fg-primary) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--fg-primary) !important;
 }
 
 /* 全局重置 */

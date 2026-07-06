@@ -1,0 +1,143 @@
+- generic [active] [ref=f9e1]:
+  - navigation [ref=f9e2]:
+    - generic [ref=f9e3]:
+      - link "Jarvis Jarvis" [ref=f9e4] [cursor=pointer]:
+        - /url: /Jarvis/
+        - img "Jarvis" [ref=f9e5]
+        - generic [ref=f9e6]: Jarvis
+      - list [ref=f9e7]:
+        - listitem [ref=f9e8]:
+          - link "首页" [ref=f9e9] [cursor=pointer]:
+            - /url: /Jarvis/
+        - listitem [ref=f9e10]:
+          - link "文档" [ref=f9e11] [cursor=pointer]:
+            - /url: /Jarvis/01-getting-started/
+        - listitem [ref=f9e12]:
+          - link "安装" [ref=f9e13] [cursor=pointer]:
+            - /url: /Jarvis/install
+        - listitem [ref=f9e14]:
+          - link "更新日志" [ref=f9e15] [cursor=pointer]:
+            - /url: /Jarvis/changelog
+      - link "Star on GitHub" [ref=f9e16] [cursor=pointer]:
+        - /url: https://github.com/skyfireitdiy/Jarvis
+        - img [ref=f9e17]
+        - text: Star on GitHub
+  - main [ref=f9e19]:
+    - article [ref=f9e20]:
+      - generic [ref=f9e21]:
+        - generic [ref=f9e22]:
+          - generic [ref=f9e23]: 安装指南
+          - heading "把 Jarvis 安装到你的机器" [level=1] [ref=f9e24]
+          - paragraph [ref=f9e25]: 支持 Linux / macOS / Windows / Docker，选择最适合你的方式。
+        - generic [ref=f9e26]:
+          - heading "系统要求" [level=2] [ref=f9e27]
+          - list [ref=f9e28]:
+            - listitem [ref=f9e29]:
+              - strong [ref=f9e30]: 操作系统
+              - text: ：Linux（主要）、Windows 10/11（WSL 或原生，支持 GUI 自动化）、macOS
+            - listitem [ref=f9e31]:
+              - strong [ref=f9e32]: Python
+              - text: ：3.12
+            - listitem [ref=f9e33]:
+              - strong [ref=f9e34]: Docker
+              - text: （可选）：镜像已预装依赖，无需本地 Python / Rust
+        - generic [ref=f9e35]:
+          - heading "安装方式" [level=2] [ref=f9e36]
+          - generic [ref=f9e37]:
+            - group [ref=f9e38]:
+              - generic "▸ 一键安装（推荐）" [ref=f9e39] [cursor=pointer]
+              - generic [ref=f9e40]:
+                - generic [ref=f9e41]:
+                  - generic [ref=f9e42]: Linux / macOS
+                  - code [ref=f9e44]: bash -c "$(curl -fsSL https://raw.githubusercontent.com/skyfireitdiy/Jarvis/main/scripts/install.sh)"
+                - generic [ref=f9e45]:
+                  - generic [ref=f9e46]: Windows PowerShell
+                  - code [ref=f9e48]: iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/skyfireitdiy/Jarvis/main/scripts/install.ps1'))
+                - paragraph [ref=f9e49]: 安装脚本自动下载源码、内置依赖加入 PATH、用仓库内置 uv 执行安装、额外安装 playwright 与 ddgr。
+            - group [ref=f9e50]:
+              - generic "▸ 手动安装" [ref=f9e51] [cursor=pointer]
+            - group [ref=f9e52]:
+              - generic "▸ Docker" [ref=f9e53] [cursor=pointer]
+        - generic [ref=f9e54]:
+          - heading "安装后验证" [level=2] [ref=f9e55]
+          - code [ref=f9e57]: $ jvs --version Jarvis v0.1.0
+          - paragraph [ref=f9e58]:
+            - text: 看到版本号说明安装成功。下一步：
+            - link "5 分钟跑通第一个 Agent" [ref=f9e59] [cursor=pointer]:
+              - /url: /Jarvis/01-getting-started/quick-start/
+            - text: 。
+        - generic [ref=f9e60]:
+          - heading "常见问题" [level=2] [ref=f9e61]
+          - group [ref=f9e62]:
+            - generic "▸ 安装脚本失败怎么办？" [ref=f9e63] [cursor=pointer]
+          - group [ref=f9e64]:
+            - generic "▸ 需要哪些系统权限？" [ref=f9e65] [cursor=pointer]
+          - group [ref=f9e66]:
+            - generic "▸ Windows 上能用吗？" [ref=f9e67] [cursor=pointer]
+          - group [ref=f9e68]:
+            - generic "▸ 需要 API Key 吗？" [ref=f9e69] [cursor=pointer]
+        - paragraph [ref=f9e71]:
+          - text: 遇到问题？
+          - link "在 GitHub 提 Issue" [ref=f9e72] [cursor=pointer]:
+            - /url: https://github.com/skyfireitdiy/Jarvis/issues
+          - text: 或加入微信群（见首页底部的二维码）。
+  - contentinfo [ref=f9e73]:
+    - generic [ref=f9e74]:
+      - generic [ref=f9e75]:
+        - generic [ref=f9e76]:
+          - img "Jarvis" [ref=f9e77]
+          - strong [ref=f9e78]: Jarvis
+        - paragraph [ref=f9e79]: 本地运行、开箱即用、可深度定制的 AI 开发助手。
+      - generic [ref=f9e80]:
+        - generic [ref=f9e81]:
+          - heading "产品" [level=4] [ref=f9e82]
+          - list [ref=f9e83]:
+            - listitem [ref=f9e84]:
+              - link "首页" [ref=f9e85] [cursor=pointer]:
+                - /url: /Jarvis/
+            - listitem [ref=f9e86]:
+              - link "安装" [ref=f9e87] [cursor=pointer]:
+                - /url: /Jarvis/install
+            - listitem [ref=f9e88]:
+              - link "更新日志" [ref=f9e89] [cursor=pointer]:
+                - /url: /Jarvis/changelog
+        - generic [ref=f9e90]:
+          - heading "文档" [level=4] [ref=f9e91]
+          - list [ref=f9e92]:
+            - listitem [ref=f9e93]:
+              - link "快速开始" [ref=f9e94] [cursor=pointer]:
+                - /url: /Jarvis/01-getting-started/
+            - listitem [ref=f9e95]:
+              - link "使用指南" [ref=f9e96] [cursor=pointer]:
+                - /url: /Jarvis/02-user-guide/cli/
+            - listitem [ref=f9e97]:
+              - link "实战教程" [ref=f9e98] [cursor=pointer]:
+                - /url: /Jarvis/03-tutorials/
+        - generic [ref=f9e99]:
+          - heading "社区" [level=4] [ref=f9e100]
+          - list [ref=f9e101]:
+            - listitem [ref=f9e102]:
+              - link "GitHub" [ref=f9e103] [cursor=pointer]:
+                - /url: https://github.com/skyfireitdiy/Jarvis
+            - listitem [ref=f9e104]:
+              - link "贡献指南" [ref=f9e105] [cursor=pointer]:
+                - /url: /Jarvis/06-community/contributing/
+            - listitem [ref=f9e106]:
+              - link "常见问题" [ref=f9e107] [cursor=pointer]:
+                - /url: /Jarvis/06-community/faq/
+    - generic [ref=f9e108]:
+      - generic [ref=f9e109]: © 2026 Jarvis · MIT License
+      - generic [ref=f9e110]: Made with ❤️ by skyfireitdiy & contributors
+  - generic [ref=f9e113]:
+    - button "Menu" [ref=f9e114]:
+      - img [ref=f9e116]
+      - generic: Menu
+    - button "Inspect" [ref=f9e120]:
+      - img [ref=f9e122]
+      - generic: Inspect
+    - button "Audit" [ref=f9e124]:
+      - img [ref=f9e126]
+      - generic: Audit
+    - button "Settings" [ref=f9e129]:
+      - img [ref=f9e131]
+      - generic: Settings
