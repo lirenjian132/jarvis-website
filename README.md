@@ -27,18 +27,18 @@ pnpm preview      # 预览生产构建
 
 ```
 src/
-├── pages/              # 营销页（index / install / changelog）
+├── pages/              # 营销页（index / install / changelog / press-kit / 404）
 ├── components/         # 营销页组件（Hero / Features / ...）
 ├── layouts/            # 营销页布局
 ├── styles/             # 全局样式与设计 tokens
 └── content/docs/       # Starlight 文档集合
     ├── 01-getting-started/   # 快速开始（4 篇）
     ├── 02-user-guide/        # 使用指南（4 篇）
-    ├── 03-tutorials/         # 实战教程（4 篇）
+    ├── 03-tutorials/         # 实战教程（5 篇）
     ├── 04-reference/         # 参考手册（3 篇）
     ├── 05-advanced/          # 进阶（4 篇）
     ├── 06-community/         # 社区（3 篇）
-    └── 07-user-manual/       # 用户手册完整版（195 篇）
+    └── 07-user-manual/       # 用户手册完整版（198 篇）
 ```
 
 ## 部署
