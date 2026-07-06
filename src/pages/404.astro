@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/Jarvis/favicon.svg" />
+    <title>404 - 页面不存在 | Jarvis</title>
+    <meta name="description" content="你要找的页面不存在或已被移动。" />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <Nav />
+    <main class="not-found">
+      <div class="nf-inner">
+        <div class="nf-code" aria-hidden="true">404</div>
+        <h1>页面走丢了 🤖</h1>
+        <p>你要找的内容不存在，或者已经被搬到了新位置。<br />试试下面的入口，或回到首页重新出发。</p>
+        <div class="nf-cta">
+          <a href="/Jarvis/" class="btn btn-primary">回首页</a>
+          <a href="/Jarvis/01-getting-started/" class="btn btn-ghost">看文档</a>
+        </div>
+        <p class="nf-hint">如果是从旧链接过来的，可以 <a href="https://github.com/skyfireitdiy/Jarvis/issues">告诉我们</a>，我们会尽快修复。</p>
+      </div>
+    </main>
+    <Footer />
+
+    <style>
+      .not-found {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 100px 24px 60px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .not-found::before {
+        content: '';
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 60%);
+        z-index: -1;
+      }
+
+      .nf-inner {
+        max-width: 560px;
+      }
+
+      .nf-code {
+        font-size: clamp(100px, 22vw, 220px);
+        font-weight: 900;
+        line-height: 1;
+        background: linear-gradient(135deg, var(--brand-400), var(--brand-500));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+        font-family: var(--font-mono);
+        letter-spacing: -4px;
+      }
+
+      h1 {
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: var(--fg-primary);
+      }
+
+      .not-found p {
+        color: var(--fg-secondary);
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 32px;
+      }
+
+      .nf-cta {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+      }
+
+      .nf-hint {
+        font-size: 13px !important;
+        color: var(--fg-muted) !important;
+        margin-bottom: 0 !important;
+      }
+
+      .nf-hint a {
+        color: var(--brand-400);
+      }
+
+      @media (max-width: 600px) {
+        .nf-cta {
+          flex-direction: column;
+        }
+        .nf-cta .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </body>
+</html>

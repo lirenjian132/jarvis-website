@@ -1,6 +1,13 @@
 ---
+interface Props {
+  stars?: number;
+}
+
+// stars 统一由 index.astro 在构建时拉取后传入，与 Hero 区共用同一数据源
+const { stars = 129 } = Astro.props;
+
 const stats = [
-  { num: '129', label: 'GitHub Stars', sub: '持续增长中' },
+  { num: String(stars), label: 'GitHub Stars', sub: '持续增长中' },
   { num: '195+', label: '完整文档', sub: '覆盖所有功能' },
   { num: '6+', label: '核心能力', sub: 'CLI / Web / VSCode' },
   { num: 'MIT', label: '开源协议', sub: '可商用' },

@@ -9,14 +9,33 @@ import Showcase from '../components/ShowcaseList.astro';
 import UseCases from '../components/UseCases.astro';
 import WhatsNew from '../components/WhatsNew.astro';
 import Community from '../components/Community.astro';
+
+// 构建时统一拉取一次 stars，传入 Hero 和 Showcase，保证首页两处显示一致
+// CI 环境可通过 GH_TOKEN 提升匿名 API 配额（60 → 5000 次/小时）
+let stars = 129; // 拉取失败时的 fallback
+try {
+  const headers: Record<string, string> = { 'Accept': 'application/vnd.github+json' };
+  if (import.meta.env.GH_TOKEN) {
+    headers.Authorization = `Bearer ${import.meta.env.GH_TOKEN}`;
+  }
+  const res = await fetch('https://api.github.com/repos/skyfireitdiy/Jarvis', { headers });
+  if (res.ok) {
+    const data = await res.json();
+    if (typeof data.stargazers_count === 'number') {
+      stars = data.stargazers_count;
+    }
+  }
+} catch {
+  // 网络失败时静默使用 fallback
+}
 ---
 
 <BaseLayout
   title="Jarvis AI - 让你的开发效率飞起来"
   description="本地运行、开箱即用、可深度定制的 AI 开发助手。CLI / Web / VSCode 三端可用。"
 >
-  <Hero />
-  <Stats />
+  <Hero stars={stars} />
+  <Stats stars={stars} />
   <Features />
   <CodePreview />
   <WhyJarvis />

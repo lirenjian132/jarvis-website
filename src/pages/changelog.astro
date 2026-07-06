@@ -56,7 +56,7 @@ function renderMarkdown(md: string): string {
       continue;
     }
 
-    // 标题
+    // 标题（支持 # / ## / ###）
     const h3 = line.match(/^###\s+(.+)$/);
     if (h3) {
       closeList();
@@ -67,6 +67,12 @@ function renderMarkdown(md: string): string {
     if (h2) {
       closeList();
       out.push(`<h2>${h2[1]}</h2>`);
+      continue;
+    }
+    const h1 = line.match(/^#\s+(.+)$/);
+    if (h1) {
+      closeList();
+      out.push(`<h2>${h1[1]}</h2>`);
       continue;
     }
 
@@ -96,6 +102,10 @@ function renderMarkdown(md: string): string {
   }
 
   closeList();
+  // 循环结束时若仍在代码块内（release body 未闭合 ```），补上闭合标签，避免内容丢失
+  if (inCode) {
+    out.push(`<pre><code class="lang-${codeLang}">${codeBuffer.join('\n')}</code></pre>`);
+  }
   return out.join('\n');
 }
 
