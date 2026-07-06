@@ -23,6 +23,7 @@ export default defineConfig({
         { label: '参考手册', autogenerate: { directory: '04-reference' } },
         { label: '进阶',     autogenerate: { directory: '05-advanced' } },
         { label: '社区',     autogenerate: { directory: '06-community' } },
+        { label: '用户手册（完整版）', autogenerate: { directory: '07-user-manual' } },
       ],
       lastUpdated: true,
       editLink: {
