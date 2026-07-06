@@ -1,0 +1,143 @@
+---
+const tabs = [
+  {
+    id: 'cli',
+    label: 'CLI',
+    screenshot: '/Jarvis/screenshots/cli.png',
+    desc: '终端里的私人 AI 助手，jvs / jca / jsec 三件套',
+  },
+  {
+    id: 'web',
+    label: 'Web 网关',
+    screenshot: '/Jarvis/screenshots/web.png',
+    desc: '浏览器访问，支持多节点分布式部署',
+  },
+  {
+    id: 'vscode',
+    label: 'VSCode',
+    screenshot: '/Jarvis/screenshots/vscode.png',
+    desc: '侧边栏、聊天面板、终端面板深度集成',
+  },
+];
+---
+
+<section class="preview">
+  <div class="ctn">
+    <div class="section-head">
+      <span class="section-label">三种访问方式</span>
+      <h2 class="section-title">同一个 Jarvis，不同的入口</h2>
+      <p class="section-desc">CLI 适合脚本自动化，Web 适合团队协作，VSCode 适合 IDE 集成 —— 选你顺手的那个。</p>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tab-buttons" role="tablist">
+        {tabs.map((t, i) => (
+          <button
+            class={`tab-btn ${i === 0 ? 'active' : ''}`}
+            data-tab={t.id}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <div class="tab-panels">
+        {tabs.map((t, i) => (
+          <div class={`tab-panel ${i === 0 ? 'active' : ''}`} data-panel={t.id} role="tabpanel">
+            <img src={t.screenshot} alt={t.label} loading="lazy" />
+            <p class="tab-desc">{t.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-tabs]').forEach((root) => {
+    const btns = root.querySelectorAll<HTMLButtonElement>('.tab-btn');
+    const panels = root.querySelectorAll<HTMLDivElement>('.tab-panel');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        btns.forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === target);
+          b.setAttribute('aria-selected', String(b.dataset.tab === target));
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('active', p.dataset.panel === target);
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .section-head .section-desc { margin-left: auto; margin-right: auto; }
+
+  .tabs {
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+
+  .tab-buttons {
+    display: flex;
+    background: var(--bg-elev-2);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 14px 24px;
+    background: transparent;
+    border: none;
+    color: var(--fg-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .tab-btn:hover { color: var(--fg-primary); background: rgba(255,255,255,0.02); }
+
+  .tab-btn.active {
+    color: var(--brand-300);
+    background: var(--bg-elev-1);
+  }
+
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--brand-500);
+  }
+
+  .tab-panel {
+    display: none;
+    padding: 0;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .tab-panel img {
+    width: 100%;
+    display: block;
+  }
+
+  .tab-desc {
+    padding: 16px 24px;
+    color: var(--fg-secondary);
+    font-size: 14px;
+    border-top: 1px solid var(--border-subtle);
+  }
+</style>

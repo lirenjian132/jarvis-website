@@ -1,0 +1,131 @@
+---
+const cases = [
+  {
+    emoji: '👨‍💻',
+    role: '个人开发者',
+    title: '把 AI 真正接入日常开发流',
+    points: ['一行命令启动 Agent', '代码改动后自动验证', '个人方法论自动沉淀', '记忆跨会话保留'],
+  },
+  {
+    emoji: '👥',
+    role: '工程团队',
+    title: '统一代码修改、审查、验证流程',
+    points: ['Worktree 并行开发', '独立 Agent 交叉验证', '波及分析与交叉引用', '团队规则集中管理'],
+  },
+  {
+    emoji: '🛡️',
+    role: '安全分析',
+    title: '专业的安全扫描与报告聚合',
+    points: ['`jsec` 安全分析专用入口', '扫描结果自动整理', '漏洞优先级评估', '生成可读的修复建议'],
+  },
+  {
+    emoji: '🔄',
+    role: 'C→Rust 迁移',
+    title: '流水线式迁移 + 断点续跑',
+    points: ['长任务分阶段执行', '进度自动持久化', '中断后无缝续跑', '迁移报告自动生成'],
+  },
+];
+---
+
+<section class="cases">
+  <div class="ctn">
+    <div class="section-head">
+      <span class="section-label">使用场景</span>
+      <h2 class="section-title">不同的人，用 Jarvis 解决不同的问题</h2>
+      <p class="section-desc">无论你是独立开发者还是工程团队，Jarvis 都能找到适合你的玩法。</p>
+    </div>
+
+    <div class="grid">
+      {cases.map((c) => (
+        <article class="card">
+          <div class="emoji">{c.emoji}</div>
+          <span class="role">{c.role}</span>
+          <h3>{c.title}</h3>
+          <ul>
+            {c.points.map((p) => (
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                {p}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .section-head .section-desc { margin-left: auto; margin-right: auto; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    padding: 32px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+    transition: all 0.25s;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  .emoji {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .role {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--brand-300);
+    padding: 4px 10px;
+    background: var(--brand-bg);
+    border: 1px solid var(--brand-bd);
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--fg-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .card li svg {
+    color: var(--accent-green);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

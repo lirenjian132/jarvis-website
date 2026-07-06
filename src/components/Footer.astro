@@ -1,0 +1,146 @@
+---
+const cols = [
+  {
+    title: '产品',
+    links: [
+      { href: '/Jarvis/', label: '首页' },
+      { href: '/Jarvis/install', label: '安装' },
+      { href: '/Jarvis/changelog', label: '更新日志' },
+    ],
+  },
+  {
+    title: '文档',
+    links: [
+      { href: '/Jarvis/docs/getting-started/', label: '快速开始' },
+      { href: '/Jarvis/docs/user-guide/cli/', label: '使用指南' },
+      { href: '/Jarvis/docs/tutorials/', label: '实战教程' },
+    ],
+  },
+  {
+    title: '社区',
+    links: [
+      { href: 'https://github.com/skyfireitdiy/Jarvis', label: 'GitHub' },
+      { href: '/Jarvis/docs/community/contributing/', label: '贡献指南' },
+      { href: '/Jarvis/docs/community/faq/', label: '常见问题' },
+    ],
+  },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="ctn footer-inner">
+    <div class="footer-brand">
+      <div class="brand-row">
+        <img src="/Jarvis/jarvis-logo.svg" alt="Jarvis" width="28" height="28" />
+        <strong>Jarvis</strong>
+      </div>
+      <p>本地运行、开箱即用、可深度定制的 AI 开发助手。</p>
+    </div>
+    <div class="footer-cols">
+      {cols.map((col) => (
+        <div class="footer-col">
+          <h4>{col.title}</h4>
+          <ul>
+            {col.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="ctn footer-bottom">
+    <span>© {year} Jarvis · MIT License</span>
+    <span>Made with ❤️ by skyfireitdiy & contributors</span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-elev-1);
+    padding: 60px 0 24px;
+    margin-top: 80px;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .footer-brand .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .footer-brand strong {
+    font-size: 18px;
+  }
+
+  .footer-brand p {
+    color: var(--fg-secondary);
+    font-size: 14px;
+    max-width: 280px;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--fg-primary);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col a {
+    color: var(--fg-secondary);
+    font-size: 14px;
+  }
+
+  .footer-col a:hover {
+    color: var(--brand-300);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    color: var(--fg-muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 768px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .footer-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-bottom {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+const github = 'https://github.com/skyfireitdiy/Jarvis';
+---
+
+<section class="community">
+  <div class="ctn">
+    <div class="section-head">
+      <span class="section-label">社区与贡献</span>
+      <h2 class="section-title">一起，让 Jarvis 变得更好</h2>
+      <p class="section-desc">Jarvis 是开源项目，欢迎加入我们 —— 提 Issue、PR、写文档、分享使用经验，每一份贡献都让 Jarvis 走得更远。</p>
+    </div>
+
+    <div class="grid">
+      <article class="card cta">
+        <h3>🌟 给个 Star</h3>
+        <p>这是对项目最大的鼓励，也会让更多人看到 Jarvis。</p>
+        <a href={github} class="btn btn-primary" target="_blank" rel="noopener">前往 GitHub</a>
+      </article>
+
+      <article class="card cta">
+        <h3>💬 加入微信群</h3>
+        <p>和作者及社区用户直接交流，反馈问题、分享玩法。</p>
+        <img src="/Jarvis/screenshots/wechat.png" alt="微信群二维码" class="qr" loading="lazy" />
+      </article>
+
+      <article class="card cta">
+        <h3>🛠️ 参与贡献</h3>
+        <p>代码、文档、教程、Issue、讨论 —— 任何形式的贡献都欢迎。</p>
+        <a href="/Jarvis/docs/community/contributing/" class="btn btn-ghost">查看贡献指南</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .section-head .section-desc { margin-left: auto; margin-right: auto; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card.cta {
+    padding: 32px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+    text-align: center;
+    transition: all 0.25s;
+  }
+
+  .card.cta:hover { border-color: var(--border-hover); }
+
+  .card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    color: var(--fg-secondary);
+    font-size: 14px;
+    margin-bottom: 24px;
+    min-height: 42px;
+  }
+
+  .qr {
+    width: 140px;
+    height: 140px;
+    border-radius: 8px;
+    background: white;
+    padding: 8px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

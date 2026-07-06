@@ -1,0 +1,150 @@
+---
+const features = [
+  {
+    icon: 'terminal',
+    title: '即用即走',
+    desc: '一条命令启动，无需复杂配置，支持一键安装，开箱即用。',
+    color: 'blue',
+  },
+  {
+    icon: 'code',
+    title: '代码优先',
+    desc: '专为开发者设计，自动 Git、构建验证、静态检查、影响分析一体化。',
+    color: 'green',
+  },
+  {
+    icon: 'brain',
+    title: '越用越聪明',
+    desc: '方法论沉淀、记忆分层、规则按需加载，团队经验自动复用。',
+    color: 'orange',
+  },
+  {
+    icon: 'shield',
+    title: '本地可控',
+    desc: '数据留在本机，支持 Windows GUI 自动化，无 vendor lock-in。',
+    color: 'purple',
+  },
+  {
+    icon: 'plug',
+    title: '高度可扩展',
+    desc: '自定义工具、MCP 集成、元代理自举、新平台适配，想加就加。',
+    color: 'pink',
+  },
+  {
+    icon: 'sparkles',
+    title: '智能调度',
+    desc: '按任务智能筛选工具、支持多工具并行调用，效率最大化。',
+    color: 'cyan',
+  },
+];
+---
+
+<section class="features">
+  <div class="ctn">
+    <div class="section-head">
+      <span class="section-label">核心能力</span>
+      <h2 class="section-title">不只是对话工具，更是一个能动手的 AI 伙伴</h2>
+      <p class="section-desc">从代码编写到安全分析，从工作流自动化到方法论沉淀 —— Jarvis 在每个关键节点都能介入。</p>
+    </div>
+    <div class="grid">
+      {features.map((f) => (
+        <article class={`card card-${f.color}`}>
+          <div class={`icon icon-${f.color}`}>
+            {f.icon === 'terminal' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            )}
+            {f.icon === 'code' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            )}
+            {f.icon === 'brain' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+            )}
+            {f.icon === 'shield' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            )}
+            {f.icon === 'plug' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg>
+            )}
+            {f.icon === 'sparkles' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+            )}
+          </div>
+          <h3>{f.title}</h3>
+          <p>{f.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-head {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-head .section-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    padding: 32px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+    transition: all 0.25s;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    background: var(--bg-elev-2);
+  }
+
+  .card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--fg-primary);
+  }
+
+  .card p {
+    color: var(--fg-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .icon-blue   { background: rgba(96, 165, 250, 0.12);  color: #60a5fa; }
+  .icon-green  { background: rgba(52, 211, 153, 0.12);  color: #34d399; }
+  .icon-orange { background: rgba(251, 146, 60, 0.12);  color: #fb923c; }
+  .icon-purple { background: rgba(99, 102, 241, 0.12);  color: #818cf8; }
+  .icon-pink   { background: rgba(244, 114, 182, 0.12); color: #f472b6; }
+  .icon-cyan   { background: rgba(34, 211, 238, 0.12);  color: #22d3ee; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

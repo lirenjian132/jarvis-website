@@ -1,0 +1,158 @@
+---
+const competitors = [
+  { name: 'Jarvis',     pos: 'AI 助手平台',       form: 'CLI + Python SDK',  scenario: '代码开发 / 安全分析 / C→Rust 迁移' },
+  { name: 'LangChain',  pos: 'LLM 应用框架',      form: 'Python 库',         scenario: '通用 Agent / RAG / 工作流编排' },
+  { name: 'AutoGPT',    pos: '自主 AI Agent',     form: '独立应用',          scenario: '目标驱动的自主任务执行' },
+  { name: 'OpenClaw',   pos: '个人 AI 助手框架',  form: 'Node.js 应用',      scenario: '多通道消息 / 24/7 自主运行' },
+  { name: 'ZeroClaw',   pos: 'OpenClaw 轻量替代', form: 'Rust 二进制',       scenario: '同 OpenClaw' },
+];
+
+const sellingPoints = [
+  {
+    title: '真正的本地可控',
+    desc: '数据完全留在你的机器上。Windows 上还能自动化操作 GUI 程序，不被任何云平台绑定。',
+  },
+  {
+    title: '为代码开发而生',
+    desc: '不只是聊天 —— 自动 Git、构建验证、静态检查、波及分析、Worktree 并行开发、独立 Agent 验证，开发者真正需要的全在一处。',
+  },
+  {
+    title: '越用越聪明的记忆',
+    desc: '标签化分层记忆（短期 / 项目 / 全局），方法论自动沉淀为可复用资产，团队经验不再流失。',
+  },
+];
+---
+
+<section class="why">
+  <div class="ctn">
+    <div class="section-head">
+      <span class="section-label">为什么选 Jarvis</span>
+      <h2 class="section-title">不是又一个聊天机器人</h2>
+      <p class="section-desc">市面上 AI 工具很多，但真正"能动手干活的"不多。下面是和同类方案的对比。</p>
+    </div>
+
+    <div class="compare">
+      <table>
+        <thead>
+          <tr>
+            <th>项目</th>
+            <th>定位</th>
+            <th>形态</th>
+            <th>核心场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          {competitors.map((c, i) => (
+            <tr class={i === 0 ? 'highlight' : ''}>
+              <td><strong>{c.name}</strong></td>
+              <td>{c.pos}</td>
+              <td><code>{c.form}</code></td>
+              <td>{c.scenario}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="points">
+      {sellingPoints.map((p, i) => (
+        <article class="point">
+          <div class="point-num">{String(i + 1).padStart(2, '0')}</div>
+          <div class="point-body">
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .section-head .section-desc { margin-left: auto; margin-right: auto; }
+
+  .compare {
+    overflow-x: auto;
+    margin-bottom: 60px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-elev-1);
+  }
+
+  th, td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  th {
+    background: var(--bg-elev-2);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--fg-secondary);
+  }
+
+  td { color: var(--fg-secondary); font-size: 14px; }
+  td code {
+    background: var(--bg-base);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--brand-300);
+  }
+
+  tr.highlight {
+    background: rgba(99, 102, 241, 0.06);
+  }
+  tr.highlight td:first-child strong {
+    color: var(--brand-300);
+  }
+
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .point {
+    padding: 28px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+    transition: all 0.2s;
+  }
+
+  .point:hover { border-color: var(--border-hover); }
+
+  .point-num {
+    font-family: var(--font-mono);
+    color: var(--brand-400);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .point h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .point p {
+    color: var(--fg-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .points { grid-template-columns: 1fr; }
+  }
+</style>

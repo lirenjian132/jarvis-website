@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Release {
+  tag: string;
+  name: string;
+  publishedAt: string;
+  body: string;
+  url: string;
+}
+
+let releases: Release[] = [];
+let fetchError: string | null = null;
+
+try {
+  const res = await fetch(
+    'https://api.github.com/repos/skyfireitdiy/Jarvis/releases?per_page=20',
+    { headers: { 'Accept': 'application/vnd.github+json' } }
+  );
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  const data = await res.json();
+  releases = (data as any[]).map((r) => ({
+    tag: r.tag_name,
+    name: r.name || r.tag_name,
+    publishedAt: r.published_at,
+    body: r.body || '',
+    url: r.html_url,
+  }));
+} catch (e: any) {
+  fetchError = e?.message || '拉取失败';
+}
+
+const fmt = (s: string) => new Date(s).toLocaleDateString('zh-CN', {
+  year: 'numeric', month: 'long', day: 'numeric',
+});
+---
+
+<BaseLayout
+  title="更新日志 - Jarvis"
+  description="Jarvis 的版本发布记录。"
+>
+  <article class="article">
+    <div class="ctn">
+      <header>
+        <span class="section-label">Changelog</span>
+        <h1>更新日志</h1>
+        <p class="lead">Jarvis 的版本发布记录，每条更新都来自 <a href="https://github.com/skyfireitdiy/Jarvis/releases" target="_blank" rel="noopener">GitHub Releases</a>。</p>
+      </header>
+
+      {fetchError && (
+        <div class="warn">
+          ⚠️ 暂时无法从 GitHub 拉取最新发布，请稍后重试或直接访问
+          <a href="https://github.com/skyfireitdiy/Jarvis/releases" target="_blank" rel="noopener">GitHub Releases 页面</a>。
+          <br /><small>错误：{fetchError}</small>
+        </div>
+      )}
+
+      {!fetchError && releases.length === 0 && (
+        <p>暂无发布记录。</p>
+      )}
+
+      <div class="releases">
+        {releases.map((r) => (
+          <article class="release">
+            <header>
+              <div>
+                <h2>{r.name}</h2>
+                <time>{fmt(r.publishedAt)}</time>
+              </div>
+              <a href={r.url} target="_blank" rel="noopener" class="tag">{r.tag}</a>
+            </header>
+            <pre>{r.body || '（无描述）'}</pre>
+          </article>
+        ))}
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article { padding-top: 140px; padding-bottom: 60px; }
+  .article h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    margin: 12px 0 16px;
+    background: linear-gradient(135deg, #f0f0f5, #8888a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lead { font-size: 18px; color: var(--fg-secondary); margin-bottom: 48px; }
+
+  .warn {
+    padding: 16px;
+    background: rgba(251, 146, 60, 0.08);
+    border: 1px solid rgba(251, 146, 60, 0.3);
+    border-radius: var(--rs);
+    color: var(--accent-orange);
+    margin-bottom: 24px;
+  }
+
+  .releases { display: flex; flex-direction: column; gap: 24px; }
+
+  .release {
+    padding: 24px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+  }
+
+  .release > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 16px;
+  }
+
+  .release h2 { font-size: 22px; font-weight: 700; }
+  .release time {
+    color: var(--fg-muted);
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 4px 12px;
+    background: var(--brand-bg);
+    color: var(--brand-300);
+    border: 1px solid var(--brand-bd);
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .release pre {
+    background: var(--bg-base);
+    padding: 16px;
+    border-radius: var(--rs);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--fg-secondary);
+    white-space: pre-wrap;
+  }
+</style>

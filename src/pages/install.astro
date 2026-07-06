@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const installMethods = [
+  {
+    id: 'oneclick',
+    label: '一键安装（推荐）',
+    content: [
+      { os: 'Linux / macOS', code: 'bash -c "$(curl -fsSL https://raw.githubusercontent.com/skyfireitdiy/Jarvis/main/scripts/install.sh)"' },
+      { os: 'Windows PowerShell', code: "iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/skyfireitdiy/Jarvis/main/scripts/install.ps1'))" },
+    ],
+    note: '安装脚本自动下载源码、内置依赖加入 PATH、用仓库内置 uv 执行安装、额外安装 playwright 与 ddgr。',
+  },
+  {
+    id: 'manual',
+    label: '手动安装',
+    content: [
+      { os: '通用', code: 'git clone https://github.com/skyfireitdiy/Jarvis.git\ncd Jarvis\nuv tool install -e . --python 3.12' },
+    ],
+    note: '需要本地已安装 Python 3.12 和 uv。',
+  },
+  {
+    id: 'docker',
+    label: 'Docker',
+    content: [
+      { os: '通用', code: 'docker pull skyfireitdiy/jarvis:latest\ndocker run -it skyfireitdiy/jarvis:latest jvs' },
+    ],
+    note: '镜像已预装所有依赖，无需本地 Python 或 Rust。',
+  },
+];
+
+const faqs = [
+  {
+    q: '安装脚本失败怎么办？',
+    a: '检查网络是否能访问 raw.githubusercontent.com。如果当前平台没有内置依赖（目前预置 x86_64_linux），脚本会提示手动安装 uv 或改用受支持版本。',
+  },
+  {
+    q: '需要哪些系统权限？',
+    a: '一键安装脚本需要网络访问和写入 PATH 的能力。普通用户权限足够，不需要 sudo（除非你的 shell 配置文件需要写入权限）。',
+  },
+  {
+    q: 'Windows 上能用吗？',
+    a: '可以。原生支持 Windows 10/11（含 GUI 自动化），也支持 WSL。',
+  },
+  {
+    q: '需要 API Key 吗？',
+    a: '首次启动后 Jarvis 会引导你配置 API Key（OpenAI / Anthropic / 其他兼容 provider）。',
+  },
+];
+---
+
+<BaseLayout
+  title="安装 Jarvis - 详细指南"
+  description="Linux、macOS、Windows、Docker 全平台安装说明与故障排查。"
+>
+  <article class="article">
+    <div class="ctn">
+      <header>
+        <span class="section-label">安装指南</span>
+        <h1>把 Jarvis 安装到你的机器</h1>
+        <p class="lead">支持 Linux / macOS / Windows / Docker，选择最适合你的方式。</p>
+      </header>
+
+      <section>
+        <h2>系统要求</h2>
+        <ul>
+          <li><strong>操作系统</strong>：Linux（主要）、Windows 10/11（WSL 或原生，支持 GUI 自动化）、macOS</li>
+          <li><strong>Python</strong>：3.12</li>
+          <li><strong>Docker</strong>（可选）：镜像已预装依赖，无需本地 Python / Rust</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>安装方式</h2>
+        <div class="methods">
+          {installMethods.map((m, i) => (
+            <details open={i === 0}>
+              <summary>{m.label}</summary>
+              <div class="method-body">
+                {m.content.map((c) => (
+                  <div class="cmd-block">
+                    <span class="cmd-os">{c.os}</span>
+                    <pre><code>{c.code}</code></pre>
+                  </div>
+                ))}
+                <p class="note">{m.note}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>安装后验证</h2>
+        <pre><code>$ jvs --version
+Jarvis v0.1.0</code></pre>
+        <p>看到版本号说明安装成功。下一步：<a href="/Jarvis/docs/getting-started/quick-start/">5 分钟跑通第一个 Agent</a>。</p>
+      </section>
+
+      <section>
+        <h2>常见问题</h2>
+        {faqs.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+
+      <section class="next">
+        <p>遇到问题？<a href="https://github.com/skyfireitdiy/Jarvis/issues">在 GitHub 提 Issue</a> 或加入微信群（见首页底部的二维码）。</p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    padding-top: 140px;
+    padding-bottom: 60px;
+  }
+  .article header { margin-bottom: 48px; }
+  .article h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    margin: 12px 0 16px;
+    background: linear-gradient(135deg, #f0f0f5, #8888a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lead { font-size: 18px; color: var(--fg-secondary); }
+
+  .article section { padding: 32px 0; border-top: 1px solid var(--border-subtle); }
+  .article section:first-of-type { border-top: none; }
+  .article h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .article ul {
+    padding-left: 24px;
+    color: var(--fg-secondary);
+    line-height: 2;
+  }
+  .article ul strong { color: var(--fg-primary); }
+
+  pre {
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--rs);
+    padding: 16px;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  pre code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--fg-primary);
+  }
+
+  details summary {
+    cursor: pointer;
+    padding: 16px 20px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--rs);
+    font-weight: 600;
+    transition: all 0.2s;
+    list-style: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before {
+    content: '▸';
+    margin-right: 10px;
+    color: var(--brand-400);
+    transition: transform 0.2s;
+    display: inline-block;
+  }
+  details[open] summary::before { transform: rotate(90deg); }
+  details summary:hover { border-color: var(--border-hover); }
+
+  .methods details { margin-bottom: 12px; }
+  .method-body { padding: 20px; border: 1px solid var(--border-subtle); border-top: none; border-radius: 0 0 var(--rs) var(--rs); background: var(--bg-elev-1); }
+  .cmd-block { margin-bottom: 16px; }
+  .cmd-os { display: inline-block; font-size: 12px; color: var(--brand-300); margin-bottom: 4px; font-weight: 600; }
+  .note { color: var(--fg-muted); font-size: 14px; }
+
+  .faq { margin-bottom: 8px; }
+  .faq p { padding: 0 20px 16px; color: var(--fg-secondary); }
+
+  .next { padding: 32px 0; }
+</style>
