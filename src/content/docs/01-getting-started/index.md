@@ -29,5 +29,5 @@ jvs
 ## 下一步
 
 - [安装详解](/install/) —— Linux / macOS / Windows / Docker 详细说明
-- [5 分钟快速开始](/docs/getting-started/quick-start/) —— 跑通第一个 Agent
-- [第一个真实任务](/docs/getting-started/first-agent/) —— 让 Agent 分析你的项目
+- [5 分钟快速开始](/01-getting-started/quick-start/) —— 跑通第一个 Agent
+- [第一个真实任务](/01-getting-started/first-agent/) —— 让 Agent 分析你的项目
