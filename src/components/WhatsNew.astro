@@ -1,0 +1,149 @@
+---
+const items = [
+  {
+    icon: '🚀',
+    title: '全新官网 + 文档站上线',
+    desc: '基于 Astro 5 + Starlight 重构，搜索、TOC、目录、源码编辑一键可达。',
+    date: '2026-07',
+  },
+  {
+    icon: '🤖',
+    title: 'CodeAgent 工作流优化',
+    desc: '代码审查、上下文推荐、独立验证 Agent 集成度更高，PR 周期缩短 60%。',
+    date: '2026-06',
+  },
+  {
+    icon: '🔒',
+    title: 'Web 网关支持分布式部署',
+    desc: 'Master + Child 节点架构，多机协作更稳，支持节点密钥鉴权。',
+    date: '2026-05',
+  },
+  {
+    icon: '🧠',
+    title: '记忆分层（短期/项目/全局）',
+    desc: '标签化检索，无需向量数据库，团队经验不再随人员流动而流失。',
+    date: '2026-04',
+  },
+];
+---
+
+<section class="news">
+  <div class="ctn">
+    <div class="section-head">
+      <span class="section-label">最近更新</span>
+      <h2 class="section-title">Jarvis 在持续进化</h2>
+      <p class="section-desc">每两周一个迭代，文档和功能同步更新。<a href="/Jarvis/changelog">查看完整日志 →</a></p>
+    </div>
+
+    <div class="timeline">
+      {items.map((item) => (
+        <article class="item">
+          <div class="dot"></div>
+          <div class="content">
+            <div class="meta">
+              <span class="icon">{item.icon}</span>
+              <time>{item.date}</time>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .section-head .section-desc { margin-left: auto; margin-right: auto; }
+  .section-head .section-desc a {
+    color: var(--brand-300);
+    text-decoration: none;
+  }
+  .section-head .section-desc a:hover {
+    text-decoration: underline;
+  }
+
+  .timeline {
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--border-subtle) 10%, var(--border-subtle) 90%, transparent);
+  }
+
+  .item {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    position: relative;
+  }
+
+  .item .dot {
+    flex-shrink: 0;
+    width: 11px;
+    height: 11px;
+    margin-top: 10px;
+    margin-left: 14px;
+    background: var(--brand-500);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+
+  .content {
+    flex: 1;
+    padding: 16px 20px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r);
+    transition: all 0.2s;
+  }
+
+  .content:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-elev-2);
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .icon {
+    font-size: 16px;
+  }
+
+  .meta time {
+    color: var(--fg-muted);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    padding: 2px 8px;
+    background: var(--bg-base);
+    border-radius: 4px;
+  }
+
+  .content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--fg-primary);
+  }
+
+  .content p {
+    color: var(--fg-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+</style>
