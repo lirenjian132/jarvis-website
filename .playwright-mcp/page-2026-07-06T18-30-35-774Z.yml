@@ -1,0 +1,319 @@
+- generic [active] [ref=f18e1]:
+  - navigation [ref=f18e2]:
+    - generic [ref=f18e3]:
+      - link "Jarvis Jarvis" [ref=f18e4] [cursor=pointer]:
+        - /url: /Jarvis/
+        - img "Jarvis" [ref=f18e5]
+        - generic [ref=f18e6]: Jarvis
+      - list [ref=f18e7]:
+        - listitem [ref=f18e8]:
+          - link "首页" [ref=f18e9] [cursor=pointer]:
+            - /url: /Jarvis/
+        - listitem [ref=f18e10]:
+          - link "文档" [ref=f18e11] [cursor=pointer]:
+            - /url: /Jarvis/01-getting-started/
+        - listitem [ref=f18e12]:
+          - link "安装" [ref=f18e13] [cursor=pointer]:
+            - /url: /Jarvis/install
+        - listitem [ref=f18e14]:
+          - link "更新日志" [ref=f18e15] [cursor=pointer]:
+            - /url: /Jarvis/changelog
+      - link "Star on GitHub" [ref=f18e16] [cursor=pointer]:
+        - /url: https://github.com/skyfireitdiy/Jarvis
+        - img [ref=f18e17]
+        - text: Star on GitHub
+  - main [ref=f18e19]:
+    - generic [ref=f18e21]:
+      - generic [ref=f18e22]:
+        - generic [ref=f18e23]: v0.1 · Open Source · MIT
+        - heading "像钢铁侠的 Jarvis 一样 让你的开发效率飞起来 🚀" [level=1] [ref=f18e24]:
+          - text: 像钢铁侠的 Jarvis 一样
+          - text: 让你的开发效率飞起来 🚀
+        - paragraph [ref=f18e25]: 本地运行、开箱即用、可深度定制的 AI 开发助手 —— 写代码、做审查、跑自动化、做安全分析、搞 C→Rust 迁移，一个命令行搞定。
+        - generic [ref=f18e26]:
+          - link "快速开始" [ref=f18e27] [cursor=pointer]:
+            - /url: /Jarvis/01-getting-started/
+            - text: 快速开始
+            - img [ref=f18e28]
+          - link "GitHub" [ref=f18e30] [cursor=pointer]:
+            - /url: https://github.com/skyfireitdiy/Jarvis
+            - img [ref=f18e31]
+            - text: GitHub
+        - generic [ref=f18e33]:
+          - generic [ref=f18e34]: ⭐ 129 stars
+          - generic [ref=f18e35]: ·
+          - generic [ref=f18e36]: MIT License
+          - generic [ref=f18e37]: ·
+          - generic [ref=f18e38]: Python 3.12
+      - generic [ref=f18e40]:
+        - generic [ref=f18e45]: ~/jarvis-demo — jvs
+        - generic [ref=f18e46]:
+          - generic [ref=f18e47]: $ jvs
+          - generic [ref=f18e48]: ⚡ Jarvis AI 助手已启动
+          - generic [ref=f18e49]: "📁 检测到项目: my-awesome-app"
+          - generic [ref=f18e50]: ❯ 帮我分析这个项目的架构...
+          - generic [ref=f18e51]: 🔍 正在扫描代码结构...
+          - generic [ref=f18e52]: ✅ 已识别 23 个模块、47 个 API
+          - generic [ref=f18e53]: ✓ 建议先看 README.md 和 src/main.py
+          - generic [ref=f18e54]: ❯ ▌
+    - generic [ref=f18e56]:
+      - generic [ref=f18e57]:
+        - generic [ref=f18e58]: 核心能力
+        - heading "不只是对话工具，更是一个能动手的 AI 伙伴" [level=2] [ref=f18e59]
+        - paragraph [ref=f18e60]: 从代码编写到安全分析，从工作流自动化到方法论沉淀 —— Jarvis 在每个关键节点都能介入。
+      - generic [ref=f18e61]:
+        - article [ref=f18e62]:
+          - img [ref=f18e64]
+          - heading "即用即走" [level=3] [ref=f18e66]
+          - paragraph [ref=f18e67]: 一条命令启动，无需复杂配置，支持一键安装，开箱即用。
+        - article [ref=f18e68]:
+          - img [ref=f18e70]
+          - heading "代码优先" [level=3] [ref=f18e73]
+          - paragraph [ref=f18e74]: 专为开发者设计，自动 Git、构建验证、静态检查、影响分析一体化。
+        - article [ref=f18e75]:
+          - img [ref=f18e77]
+          - heading "越用越聪明" [level=3] [ref=f18e80]
+          - paragraph [ref=f18e81]: 方法论沉淀、记忆分层、规则按需加载，团队经验自动复用。
+        - article [ref=f18e82]:
+          - img [ref=f18e84]
+          - heading "本地可控" [level=3] [ref=f18e86]
+          - paragraph [ref=f18e87]: 数据留在本机，支持 Windows GUI 自动化，无 vendor lock-in。
+        - article [ref=f18e88]:
+          - img [ref=f18e90]
+          - heading "高度可扩展" [level=3] [ref=f18e92]
+          - paragraph [ref=f18e93]: 自定义工具、MCP 集成、元代理自举、新平台适配，想加就加。
+        - article [ref=f18e94]:
+          - img [ref=f18e96]
+          - heading "智能调度" [level=3] [ref=f18e98]
+          - paragraph [ref=f18e99]: 按任务智能筛选工具、支持多工具并行调用，效率最大化。
+    - generic [ref=f18e101]:
+      - generic [ref=f18e102]:
+        - generic [ref=f18e103]: 三种访问方式
+        - heading "同一个 Jarvis，不同的入口" [level=2] [ref=f18e104]
+        - paragraph [ref=f18e105]: CLI 适合脚本自动化，Web 适合团队协作，VSCode 适合 IDE 集成 —— 选你顺手的那个。
+      - generic [ref=f18e106]:
+        - tablist [ref=f18e107]:
+          - tab "CLI" [selected] [ref=f18e108] [cursor=pointer]
+          - tab "Web 网关" [ref=f18e109] [cursor=pointer]
+          - tab "VSCode" [ref=f18e110] [cursor=pointer]
+        - tabpanel [ref=f18e112]:
+          - img "CLI" [ref=f18e113]
+          - paragraph [ref=f18e114]: 终端里的私人 AI 助手，jvs / jca / jsec 三件套
+    - generic [ref=f18e116]:
+      - generic [ref=f18e117]:
+        - generic [ref=f18e118]: 为什么选 Jarvis
+        - heading "不是又一个聊天机器人" [level=2] [ref=f18e119]
+        - paragraph [ref=f18e120]: 市面上 AI 工具很多，但真正"能动手干活的"不多。下面是和同类方案的对比。
+      - table [ref=f18e122]:
+        - rowgroup [ref=f18e123]:
+          - row "项目 定位 形态 核心场景" [ref=f18e124]:
+            - columnheader "项目" [ref=f18e125]
+            - columnheader "定位" [ref=f18e126]
+            - columnheader "形态" [ref=f18e127]
+            - columnheader "核心场景" [ref=f18e128]
+        - rowgroup [ref=f18e129]:
+          - row "Jarvis AI 助手平台 CLI + Python SDK 代码开发 / 安全分析 / C→Rust 迁移" [ref=f18e130]:
+            - cell "Jarvis" [ref=f18e131]:
+              - strong [ref=f18e132]: Jarvis
+            - cell "AI 助手平台" [ref=f18e133]
+            - cell "CLI + Python SDK" [ref=f18e134]:
+              - code [ref=f18e135]: CLI + Python SDK
+            - cell "代码开发 / 安全分析 / C→Rust 迁移" [ref=f18e136]
+          - row "LangChain LLM 应用框架 Python 库 通用 Agent / RAG / 工作流编排" [ref=f18e137]:
+            - cell "LangChain" [ref=f18e138]:
+              - strong [ref=f18e139]: LangChain
+            - cell "LLM 应用框架" [ref=f18e140]
+            - cell "Python 库" [ref=f18e141]:
+              - code [ref=f18e142]: Python 库
+            - cell "通用 Agent / RAG / 工作流编排" [ref=f18e143]
+          - row "AutoGPT 自主 AI Agent 独立应用 目标驱动的自主任务执行" [ref=f18e144]:
+            - cell "AutoGPT" [ref=f18e145]:
+              - strong [ref=f18e146]: AutoGPT
+            - cell "自主 AI Agent" [ref=f18e147]
+            - cell "独立应用" [ref=f18e148]:
+              - code [ref=f18e149]: 独立应用
+            - cell "目标驱动的自主任务执行" [ref=f18e150]
+          - row "OpenClaw 个人 AI 助手框架 Node.js 应用 多通道消息 / 24/7 自主运行" [ref=f18e151]:
+            - cell "OpenClaw" [ref=f18e152]:
+              - strong [ref=f18e153]: OpenClaw
+            - cell "个人 AI 助手框架" [ref=f18e154]
+            - cell "Node.js 应用" [ref=f18e155]:
+              - code [ref=f18e156]: Node.js 应用
+            - cell "多通道消息 / 24/7 自主运行" [ref=f18e157]
+          - row "ZeroClaw OpenClaw 轻量替代 Rust 二进制 同 OpenClaw" [ref=f18e158]:
+            - cell "ZeroClaw" [ref=f18e159]:
+              - strong [ref=f18e160]: ZeroClaw
+            - cell "OpenClaw 轻量替代" [ref=f18e161]
+            - cell "Rust 二进制" [ref=f18e162]:
+              - code [ref=f18e163]: Rust 二进制
+            - cell "同 OpenClaw" [ref=f18e164]
+      - generic [ref=f18e165]:
+        - article [ref=f18e166]:
+          - generic [ref=f18e167]: "01"
+          - generic [ref=f18e168]:
+            - heading "真正的本地可控" [level=3] [ref=f18e169]
+            - paragraph [ref=f18e170]: 数据完全留在你的机器上。Windows 上还能自动化操作 GUI 程序，不被任何云平台绑定。
+        - article [ref=f18e171]:
+          - generic [ref=f18e172]: "02"
+          - generic [ref=f18e173]:
+            - heading "为代码开发而生" [level=3] [ref=f18e174]
+            - paragraph [ref=f18e175]: 不只是聊天 —— 自动 Git、构建验证、静态检查、波及分析、Worktree 并行开发、独立 Agent 验证，开发者真正需要的全在一处。
+        - article [ref=f18e176]:
+          - generic [ref=f18e177]: "03"
+          - generic [ref=f18e178]:
+            - heading "越用越聪明的记忆" [level=3] [ref=f18e179]
+            - paragraph [ref=f18e180]: 标签化分层记忆（短期 / 项目 / 全局），方法论自动沉淀为可复用资产，团队经验不再流失。
+    - generic [ref=f18e182]:
+      - generic [ref=f18e183]:
+        - generic [ref=f18e184]: 使用场景
+        - heading "不同的人，用 Jarvis 解决不同的问题" [level=2] [ref=f18e185]
+        - paragraph [ref=f18e186]: 无论你是独立开发者还是工程团队，Jarvis 都能找到适合你的玩法。
+      - generic [ref=f18e187]:
+        - article [ref=f18e188]:
+          - generic [ref=f18e189]: 👨‍💻
+          - generic [ref=f18e190]: 个人开发者
+          - heading "把 AI 真正接入日常开发流" [level=3] [ref=f18e191]
+          - list [ref=f18e192]:
+            - listitem [ref=f18e193]:
+              - img [ref=f18e194]
+              - text: 一行命令启动 Agent
+            - listitem [ref=f18e196]:
+              - img [ref=f18e197]
+              - text: 代码改动后自动验证
+            - listitem [ref=f18e199]:
+              - img [ref=f18e200]
+              - text: 个人方法论自动沉淀
+            - listitem [ref=f18e202]:
+              - img [ref=f18e203]
+              - text: 记忆跨会话保留
+        - article [ref=f18e205]:
+          - generic [ref=f18e206]: 👥
+          - generic [ref=f18e207]: 工程团队
+          - heading "统一代码修改、审查、验证流程" [level=3] [ref=f18e208]
+          - list [ref=f18e209]:
+            - listitem [ref=f18e210]:
+              - img [ref=f18e211]
+              - text: Worktree 并行开发
+            - listitem [ref=f18e213]:
+              - img [ref=f18e214]
+              - text: 独立 Agent 交叉验证
+            - listitem [ref=f18e216]:
+              - img [ref=f18e217]
+              - text: 波及分析与交叉引用
+            - listitem [ref=f18e219]:
+              - img [ref=f18e220]
+              - text: 团队规则集中管理
+        - article [ref=f18e222]:
+          - generic [ref=f18e223]: 🛡️
+          - generic [ref=f18e224]: 安全分析
+          - heading "专业的安全扫描与报告聚合" [level=3] [ref=f18e225]
+          - list [ref=f18e226]:
+            - listitem [ref=f18e227]:
+              - img [ref=f18e228]
+              - text: "`jsec` 安全分析专用入口"
+            - listitem [ref=f18e230]:
+              - img [ref=f18e231]
+              - text: 扫描结果自动整理
+            - listitem [ref=f18e233]:
+              - img [ref=f18e234]
+              - text: 漏洞优先级评估
+            - listitem [ref=f18e236]:
+              - img [ref=f18e237]
+              - text: 生成可读的修复建议
+        - article [ref=f18e239]:
+          - generic [ref=f18e240]: 🔄
+          - generic [ref=f18e241]: C→Rust 迁移
+          - heading "流水线式迁移 + 断点续跑" [level=3] [ref=f18e242]
+          - list [ref=f18e243]:
+            - listitem [ref=f18e244]:
+              - img [ref=f18e245]
+              - text: 长任务分阶段执行
+            - listitem [ref=f18e247]:
+              - img [ref=f18e248]
+              - text: 进度自动持久化
+            - listitem [ref=f18e250]:
+              - img [ref=f18e251]
+              - text: 中断后无缝续跑
+            - listitem [ref=f18e253]:
+              - img [ref=f18e254]
+              - text: 迁移报告自动生成
+    - generic [ref=f18e257]:
+      - generic [ref=f18e258]:
+        - generic [ref=f18e259]: 社区与贡献
+        - heading "一起，让 Jarvis 变得更好" [level=2] [ref=f18e260]
+        - paragraph [ref=f18e261]: Jarvis 是开源项目，欢迎加入我们 —— 提 Issue、PR、写文档、分享使用经验，每一份贡献都让 Jarvis 走得更远。
+      - generic [ref=f18e262]:
+        - article [ref=f18e263]:
+          - heading "🌟 给个 Star" [level=3] [ref=f18e264]
+          - paragraph [ref=f18e265]: 这是对项目最大的鼓励，也会让更多人看到 Jarvis。
+          - link "前往 GitHub" [ref=f18e266] [cursor=pointer]:
+            - /url: https://github.com/skyfireitdiy/Jarvis
+        - article [ref=f18e267]:
+          - heading "💬 加入微信群" [level=3] [ref=f18e268]
+          - paragraph [ref=f18e269]: 和作者及社区用户直接交流，反馈问题、分享玩法。
+          - img "微信群二维码" [ref=f18e270]
+        - article [ref=f18e271]:
+          - heading "🛠️ 参与贡献" [level=3] [ref=f18e272]
+          - paragraph [ref=f18e273]: 代码、文档、教程、Issue、讨论 —— 任何形式的贡献都欢迎。
+          - link "查看贡献指南" [ref=f18e274] [cursor=pointer]:
+            - /url: /Jarvis/06-community/contributing/
+  - contentinfo [ref=f18e275]:
+    - generic [ref=f18e276]:
+      - generic [ref=f18e277]:
+        - generic [ref=f18e278]:
+          - img "Jarvis" [ref=f18e279]
+          - strong [ref=f18e280]: Jarvis
+        - paragraph [ref=f18e281]: 本地运行、开箱即用、可深度定制的 AI 开发助手。
+      - generic [ref=f18e282]:
+        - generic [ref=f18e283]:
+          - heading "产品" [level=4] [ref=f18e284]
+          - list [ref=f18e285]:
+            - listitem [ref=f18e286]:
+              - link "首页" [ref=f18e287] [cursor=pointer]:
+                - /url: /Jarvis/
+            - listitem [ref=f18e288]:
+              - link "安装" [ref=f18e289] [cursor=pointer]:
+                - /url: /Jarvis/install
+            - listitem [ref=f18e290]:
+              - link "更新日志" [ref=f18e291] [cursor=pointer]:
+                - /url: /Jarvis/changelog
+        - generic [ref=f18e292]:
+          - heading "文档" [level=4] [ref=f18e293]
+          - list [ref=f18e294]:
+            - listitem [ref=f18e295]:
+              - link "快速开始" [ref=f18e296] [cursor=pointer]:
+                - /url: /Jarvis/01-getting-started/
+            - listitem [ref=f18e297]:
+              - link "使用指南" [ref=f18e298] [cursor=pointer]:
+                - /url: /Jarvis/02-user-guide/cli/
+            - listitem [ref=f18e299]:
+              - link "实战教程" [ref=f18e300] [cursor=pointer]:
+                - /url: /Jarvis/03-tutorials/
+        - generic [ref=f18e301]:
+          - heading "社区" [level=4] [ref=f18e302]
+          - list [ref=f18e303]:
+            - listitem [ref=f18e304]:
+              - link "GitHub" [ref=f18e305] [cursor=pointer]:
+                - /url: https://github.com/skyfireitdiy/Jarvis
+            - listitem [ref=f18e306]:
+              - link "贡献指南" [ref=f18e307] [cursor=pointer]:
+                - /url: /Jarvis/06-community/contributing/
+            - listitem [ref=f18e308]:
+              - link "常见问题" [ref=f18e309] [cursor=pointer]:
+                - /url: /Jarvis/06-community/faq/
+    - generic [ref=f18e310]:
+      - generic [ref=f18e311]: © 2026 Jarvis · MIT License
+      - generic [ref=f18e312]: Made with ❤️ by skyfireitdiy & contributors
+  - generic [ref=f18e315]:
+    - button "Menu" [ref=f18e316]:
+      - img [ref=f18e318]
+      - generic: Menu
+    - button "Inspect" [ref=f18e322]:
+      - img [ref=f18e324]
+      - generic: Inspect
+    - button "Audit" [ref=f18e326]:
+      - img [ref=f18e328]
+      - generic: Audit
+    - button "Settings" [ref=f18e331]:
+      - img [ref=f18e333]
+      - generic: Settings
