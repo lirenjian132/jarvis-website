@@ -78,6 +78,7 @@ const starsDisplay = stars >= 1000
     padding-top: 160px;
     padding-bottom: 100px;
     overflow: hidden;
+    position: relative;
   }
 
   .hero::before {
@@ -86,23 +87,10 @@ const starsDisplay = stars >= 1000
     top: -20%;
     left: 50%;
     transform: translateX(-50%);
-    width: 100vw;
-    height: 1100px;
-    background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.22) 0%, rgba(99, 102, 241, 0.06) 40%, transparent 70%);
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background:
-      radial-gradient(circle at 10% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 30%),
-      radial-gradient(circle at 90% 70%, rgba(168, 85, 247, 0.06) 0%, transparent 30%);
+    width: 800px;
+    height: 800px;
+    max-width: 100%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
     z-index: -1;
     pointer-events: none;
   }
